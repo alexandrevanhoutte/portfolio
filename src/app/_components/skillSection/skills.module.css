@@ -28,14 +28,6 @@
   text-align: left;
 }
 
-.intro {
-  max-width: 800px;
-  margin: var(--section-heading-gap) 0 0;
-  color: var(--color-text-secondary);
-  font-size: clamp(1.1rem, 1.35vw, 1.25rem);
-  line-height: 1.55;
-}
-
 .expertiseLayout {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -105,10 +97,6 @@
 @media screen and (max-width: 768px) {
   .container {
     width: calc(100% - 40px);
-  }
-
-  .intro {
-    font-size: 1rem;
   }
 
   .expertiseLayout {

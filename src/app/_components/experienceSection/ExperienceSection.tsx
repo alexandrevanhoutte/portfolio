@@ -26,26 +26,33 @@ const experiences: Experience[] = [
     period: "Oct 2024 — Oct 2026",
     location: "Seoul",
     summary:
-      "Building backend services for carbon accounting and industrial performance products.",
+      "Developed backend services for carbon accounting and industrial performance products.",
     contributions: [
       {
-        text: "Built Go backend services and REST and gRPC APIs, working with product and frontend teams to deliver carbon accounting and industrial performance features.",
+        text: "Built Go backend services and REST/gRPC APIs, collaborating with product and frontend teams to deliver production features.",
       },
       {
-        text: "Designed calculation, aggregation, and time-series processing workflows for carbon accounting and OEE.",
+        text: "Designed calculation, aggregation, and time-series processing workflows for carbon accounting and industrial performance data.",
       },
       {
-        text: "Optimized TimescaleDB queries for one-year industrial data retrieval.",
-        outcome: "30s+ → ~5s",
+        text: "Contributed to a ClickHouse-to-TimescaleDB migration that reduced database costs.",
+        outcome: "−$2,000/month",
+      },
+      {
+        text: "Optimized annual report queries.",
+        outcome: ">30s → ~5s",
+      },
+      {
+        text: "Developed ERP/MES integrations to support reliable data exchange between external systems and internal backend services.",
       },
       {
         text: "Contributed to multi-tenant authentication and authorization, including OIDC and SAML integrations.",
       },
       {
-        text: "Contributed to an MCP feature for creating and exploring carbon models.",
+        text: "Used Kubernetes, GitHub Actions, Argo CD, and Grafana to deploy, monitor, and troubleshoot backend services in production.",
       },
       {
-        text: "Used Kubernetes, GitHub Actions, Argo CD, and Grafana to deploy, monitor, and troubleshoot backend services in production.",
+        text: "Contributed to an MCP feature for creating and exploring carbon models.",
       },
     ],
     technologies: [
@@ -70,20 +77,20 @@ const experiences: Experience[] = [
     summary: "Led backend architecture and API design for web and mobile applications.",
     contributions: [
       {
-        text: "Built and maintained NestJS backend services in TypeScript, including GraphQL APIs for web and mobile applications.",
+        text: "Led backend architecture and API design for NestJS services supporting web and mobile applications.",
       },
       {
-        text: "Led backend architecture and API design, drove technical decisions, and reviewed code across the backend team.",
+        text: "Drove technical decisions and performed code reviews across the backend team.",
       },
       {
-        text: "Implemented search features with Elasticsearch, including indexing and search queries.",
+        text: "Managed AWS production deployments and introduced regression tests and deployment checks.",
+        outcome: "−40% deployment-related incidents",
       },
       {
-        text: "Introduced regression tests and deployment checks.",
-        outcome: "−40% deployment incidents",
+        text: "Implemented Elasticsearch indexing and search features.",
       },
       {
-        text: "Developed backend features for authentication, secure handling of sensitive user data, and payments.",
+        text: "Developed authentication and payment features, including secure handling of sensitive user data.",
       },
     ],
     technologies: [

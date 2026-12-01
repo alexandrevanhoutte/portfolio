@@ -226,8 +226,8 @@ export default function ContactSection() {
             </h2>
             <div className={styles.copyText}>
               <p>
-                Have a role, project, or technical challenge in mind? Send me a
-                message and I&apos;ll get back to you.
+                Feel free to reach out about engineering opportunities, projects,
+                or technical discussions.
               </p>
             </div>
 
@@ -238,7 +238,9 @@ export default function ContactSection() {
               </div>
               <div className={styles.infoRow}>
                 <span className={styles.linkLabel}>Availability</span>
-                <p className={styles.infoValue}>Open to senior backend roles</p>
+                <p className={styles.infoValue}>
+                  Open to senior backend and platform engineering roles
+                </p>
               </div>
               <div className={`${styles.infoRow} ${styles.infoRowWide}`}>
                 <span className={styles.linkLabel}>Work authorization</span>
@@ -285,7 +287,7 @@ export default function ContactSection() {
 
             <div className={styles.contactLinks}>
               <div className={styles.linkGroup}>
-                <span className={styles.linkLabel}>Elsewhere</span>
+                <span className={styles.linkLabel}>Social links</span>
                 <div className={styles.socialLinks}>
                   <ActionLink
                     href={linkedinUrl}
@@ -304,13 +306,13 @@ export default function ContactSection() {
                 </div>
               </div>
               <div className={styles.linkGroup}>
-                <span className={styles.linkLabel}>Resume</span>
+                <span className={styles.linkLabel}>CV</span>
                 <ActionLink
                   href="/files/alexandre-vanhoutte-cv.pdf"
                   className={styles.downloadLink}
                   download="Alexandre-Vanhoutte-CV.pdf"
                 >
-                  Download my CV
+                  Download CV
                 </ActionLink>
               </div>
             </div>

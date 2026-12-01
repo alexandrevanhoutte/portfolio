@@ -35,8 +35,7 @@
 }
 
 .name,
-.role,
-.focus {
+.role {
   margin: 0;
 }
 
@@ -52,13 +51,6 @@
   color: var(--color-text-secondary);
   font-size: 1rem;
   line-height: 1.45;
-}
-
-.focus {
-  margin-top: 0.5rem;
-  color: var(--color-accent);
-  font-size: 0.875rem;
-  line-height: 1.5;
 }
 
 .backToTop,
