@@ -221,7 +221,6 @@ export default function ContactSection() {
         <hr className={styles.divider} aria-hidden="true" />
         <div className={styles.contactLayout}>
           <div className={styles.contactCopy}>
-            <span className={styles.number}>05</span>
             <h2 className={styles.heading} id="contact-title">
               Contact
             </h2>

@@ -19,28 +19,20 @@
   grid-template-columns: minmax(0, 0.85fr) minmax(480px, 1.15fr);
   gap: clamp(72px, 9vw, 150px);
   align-items: stretch;
-  padding: clamp(5.25rem, 7vw, 6.5rem) 0 4.5rem;
+  padding: var(--section-space) 0;
 }
 
 .contactCopy {
   min-width: 0;
 }
 
-.number {
-  display: block;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-accent);
-  letter-spacing: 0.08em;
-}
-
 .heading {
-  margin: 2.25rem 0 0;
+  margin: 0;
   color: var(--color-text-primary);
-  font-size: clamp(3.25rem, 5vw, 5rem);
+  font-size: var(--section-heading-size);
   font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.05em;
+  line-height: 1;
+  letter-spacing: -0.04em;
 }
 
 .copyText {
@@ -48,7 +40,7 @@
   max-width: 35rem;
   flex-direction: column;
   gap: 1rem;
-  margin-top: 2.25rem;
+  margin-top: var(--section-heading-gap);
 }
 
 .copyText p {
@@ -371,11 +363,13 @@
   opacity: 0.65;
 }
 
-@media screen and (max-width: 960px) {
+@media screen and (max-width: 1023px) {
   .container {
     width: calc(100% - 64px);
   }
+}
 
+@media screen and (max-width: 960px) {
   .contactLayout {
     grid-template-columns: 1fr;
     gap: 4rem;
@@ -390,32 +384,22 @@
 }
 
 @media screen and (max-width: 768px) {
+  .container {
+    width: calc(100% - 40px);
+  }
+
   .messageField textarea {
     min-height: 9rem;
   }
 }
 
 @media screen and (max-width: 600px) {
-  .container {
-    width: calc(100% - 40px);
-  }
-
   .contactLayout {
     gap: 3rem;
-    padding: 4.5rem 0 4rem;
   }
 
   .form {
     max-width: none;
-  }
-
-  .heading {
-    margin-top: 1.5rem;
-    font-size: clamp(2.75rem, 12vw, 4rem);
-  }
-
-  .copyText {
-    margin-top: 2rem;
   }
 
   .contactInfo {

@@ -169,7 +169,6 @@ export default function ExperienceSection() {
     >
       <div className={styles.container}>
         <div className={styles.sectionIntro}>
-          <span className={styles.number}>02</span>
           <h2 className={styles.heading}>Experience</h2>
         </div>
         <div className={styles.timeline}>

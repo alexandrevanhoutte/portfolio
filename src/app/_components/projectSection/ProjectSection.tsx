@@ -129,7 +129,6 @@ export default function ProjectSection() {
       <div className={styles.container}>
         <hr className={styles.divider} aria-hidden="true" />
         <header className={styles.sectionIntro}>
-          <span className={styles.number}>04</span>
           <h2 className={styles.heading} id="projects-title">
             Projects
           </h2>
