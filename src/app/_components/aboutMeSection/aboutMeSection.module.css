@@ -1,6 +1,6 @@
 .about {
   width: 100%;
-  background-color: #1f2937;
+  background-color: var(--color-background);
 }
 
 .container {
@@ -11,7 +11,7 @@
 .divider {
   width: 100%;
   border: none;
-  border-top: 1px solid rgba(148, 163, 184, 0.25);
+  border-top: 1px solid var(--color-divider);
   margin: 0;
 }
 
@@ -62,7 +62,7 @@
 .number {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--accent-text);
+  color: var(--color-accent);
   letter-spacing: 0.08em;
 }
 
@@ -77,14 +77,14 @@
   margin: 0;
   font-size: clamp(1.1rem, 1.35vw, 1.25rem);
   line-height: 1.55;
-  color: #cbd5e1;
+  color: var(--color-text-secondary);
 }
 
 .expertise {
   margin: 0;
   font-size: 0.9375rem;
   font-weight: 400;
-  color: #a8b5c8;
+  color: var(--color-text-muted);
   letter-spacing: 0.04em;
 }
 
@@ -93,7 +93,7 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: #f8fafc;
+  color: var(--color-text-primary);
   margin: 0;
   text-align: right;
 }

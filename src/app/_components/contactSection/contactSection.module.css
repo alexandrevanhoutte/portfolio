@@ -1,6 +1,6 @@
 .contactSection {
   width: 100%;
-  background-color: #1f2937;
+  background-color: var(--color-background);
 }
 
 .container {
@@ -11,7 +11,7 @@
 .divider {
   width: 100%;
   border: none;
-  border-top: 1px solid rgba(148, 163, 184, 0.25);
+  border-top: 1px solid var(--color-divider);
   margin: 0;
 }
 
@@ -31,13 +31,13 @@
   display: block;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--accent-text);
+  color: var(--color-accent);
   letter-spacing: 0.08em;
 }
 
 .heading {
   margin: 2.25rem 0 0;
-  color: #f8fafc;
+  color: var(--color-text-primary);
   font-size: clamp(3.25rem, 5vw, 5rem);
   font-weight: 700;
   line-height: 0.95;
@@ -54,7 +54,7 @@
 
 .copyText p {
   margin: 0;
-  color: #cbd5e1;
+  color: var(--color-text-secondary);
   font-size: clamp(1rem, 1.25vw, 1.125rem);
   line-height: 1.6;
 }
@@ -80,7 +80,7 @@
 
 .infoValue {
   margin: 0;
-  color: #cbd5e1;
+  color: var(--color-text-secondary);
   font-size: 0.9375rem;
   line-height: 1.5;
 }
@@ -95,10 +95,9 @@
 
 .emailLink,
 .copyEmailButton {
-  color: #9dcee5;
+  color: var(--color-text-secondary);
   font: inherit;
   font-size: 0.9375rem;
-  font-weight: 600;
   text-decoration: none;
   transition: color 180ms ease;
 }
@@ -151,7 +150,14 @@
 
 .emailLink:hover,
 .copyEmailButton:hover {
-  color: #d8eff9;
+  color: var(--color-accent);
+}
+
+.copyEmailButton svg,
+.socialLinks a svg,
+.downloadLink svg {
+  color: currentColor;
+  stroke: currentColor;
 }
 
 .copyStatus {
@@ -179,7 +185,7 @@
 }
 
 .linkLabel {
-  color: var(--accent-text);
+  color: var(--color-accent);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -193,28 +199,26 @@
 }
 
 .socialLinks a {
-  color: #9dcee5;
+  color: var(--color-text-secondary);
   font-size: 0.9375rem;
-  font-weight: 600;
   text-decoration: none;
   transition: color 180ms ease;
 }
 
 .socialLinks a:hover {
-  color: #d8eff9;
+  color: var(--color-accent);
 }
 
 .downloadLink {
   align-self: flex-start;
-  color: #9dcee5;
+  color: var(--color-text-secondary);
   font-size: 0.9375rem;
-  font-weight: 600;
   text-decoration: none;
   transition: color 180ms ease;
 }
 
 .downloadLink:hover {
-  color: #d8eff9;
+  color: var(--color-accent);
 }
 
 .form {
@@ -237,7 +241,7 @@
 }
 
 .formGroup label {
-  color: #f1f5f9;
+  color: var(--color-text-primary);
   font-size: 0.9375rem;
   font-weight: 500;
 }
@@ -249,11 +253,11 @@
   min-height: 3.25rem;
   min-width: 0;
   box-sizing: border-box;
-  border: 1px solid rgba(126, 171, 196, 0.28);
+  border: 1px solid rgb(var(--color-accent-rgb) / 0.6);
   border-radius: 0.75rem;
   padding: 0.85rem 1rem;
-  color: #f8fafc;
-  background-color: #26384a;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-input);
   font: inherit;
   font-size: 1rem;
   line-height: 1.45;
@@ -262,17 +266,17 @@
 }
 
 .input:focus {
-  border-color: #7eabc4;
-  background-color: #2b4154;
-  box-shadow: 0 0 0 3px rgba(126, 171, 196, 0.2);
+  border-color: var(--color-accent);
+  background-color: var(--color-surface-input-focus);
+  box-shadow: 0 0 0 3px rgb(var(--color-accent-rgb) / 0.2);
 }
 
 .input[aria-invalid="true"] {
-  border-color: #d18a8a;
+  border-color: var(--color-error);
 }
 
 .input::placeholder {
-  color: #94a3b8;
+  color: var(--color-text-muted);
   opacity: 1;
 }
 
@@ -291,7 +295,7 @@
 
 .fieldError {
   margin: 0;
-  color: #f0b0b0;
+  color: var(--color-error);
   font-size: 0.8125rem;
   line-height: 1.4;
 }
@@ -308,17 +312,17 @@
   flex: 1;
   margin: 0;
   padding-top: 0.75rem;
-  color: #cbd5e1;
+  color: var(--color-text-secondary);
   font-size: 0.875rem;
   line-height: 1.45;
 }
 
 .feedbackSuccess {
-  color: #b8e0c2;
+  color: var(--color-success);
 }
 
 .feedbackError {
-  color: #f0b0b0;
+  color: var(--color-error);
 }
 
 .submitButton {
@@ -328,11 +332,11 @@
   gap: 0.35rem;
   min-width: 10.5rem;
   min-height: 3.25rem;
-  border: 1px solid #7eabc4;
+  border: 1px solid var(--color-accent);
   border-radius: 0.75rem;
   padding: 0.75rem 1.25rem;
-  color: #172636;
-  background-color: #9dcee5;
+  color: var(--color-accent-on);
+  background-color: var(--color-accent);
   cursor: pointer;
   font: inherit;
   font-size: 0.9375rem;
@@ -346,8 +350,8 @@
 }
 
 .submitButton:hover {
-  border-color: #d8eff9;
-  background-color: #b9e0ef;
+  border-color: var(--color-accent-hover);
+  background-color: var(--color-accent-hover);
 }
 
 .submitButton:is(:hover, :focus-visible) .submitIcon {
@@ -359,7 +363,7 @@
 .downloadLink:focus-visible,
 .emailLink:focus-visible,
 .copyEmailButton:focus-visible {
-  outline: 2px solid #b9e0ef;
+  outline: 2px solid var(--color-accent-hover);
   outline-offset: 4px;
 }
 
