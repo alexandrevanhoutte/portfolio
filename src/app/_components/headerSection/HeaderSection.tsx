@@ -16,8 +16,8 @@ export default function HeaderSection() {
               <h1 className={styles.name}>Alexandre Vanhoutte</h1>
               <p className={styles.title}>Senior Backend Engineer</p>
               <p className={styles.intro}>
-                I build reliable backend systems, from APIs and
-                business-critical workflows to distributed systems.
+                I design and build backend systems with a focus on reliability,
+                performance, and data processing.
               </p>
               <p className={styles.meta}>
                 Based in Seoul since 2019 · 7 years of experience

@@ -28,10 +28,6 @@
   min-width: 0;
 }
 
-.expertiseCell {
-  margin-top: var(--section-heading-gap);
-}
-
 .text {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -45,14 +41,6 @@
   font-size: clamp(1.1rem, 1.35vw, 1.25rem);
   line-height: 1.55;
   color: var(--color-text-secondary);
-}
-
-.expertise {
-  margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 400;
-  color: var(--color-text-muted);
-  letter-spacing: 0.04em;
 }
 
 .heading {
@@ -93,10 +81,4 @@
     line-height: 1.6;
   }
 
-}
-
-@media screen and (max-width: 480px) {
-  .expertise {
-    font-size: 0.875rem;
-  }
 }

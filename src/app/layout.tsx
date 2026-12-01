@@ -4,9 +4,7 @@ import { Manrope } from "next/font/google";
 export const metadata: Metadata = {
   title: "Alexandre Vanhoutte - Senior Backend Engineer - Portfolio",
   description:
-    "Senior Backend Engineer building APIs and data-processing systems. Main stack: Go, PostgreSQL, and Kubernetes, with NestJS and TypeScript services and GraphQL APIs in production.",
-  keywords:
-    "Alexandre Vanhoutte, Senior Backend Engineer, Go, TypeScript, NestJS, GraphQL, PostgreSQL, Kubernetes, Data Systems, Backend Developer, EPITECH, Korea, Seoul",
+    "Alexandre Vanhoutte is a senior backend engineer focused on reliability, performance, and data processing.",
   authors: { name: "Alexandre Vanhoutte" },
   robots: "index, follow",
 };

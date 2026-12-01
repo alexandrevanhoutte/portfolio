@@ -13,9 +13,6 @@ export default function FooterSection() {
           <div className={styles.identity}>
             <p className={styles.name}>Alexandre Vanhoutte</p>
             <p className={styles.role}>Senior Backend Engineer</p>
-            <p className={styles.focus}>
-              Backend · Data Systems · Distributed Systems
-            </p>
           </div>
 
           <ActionLink className={styles.backToTop} href="#top" icon="up">

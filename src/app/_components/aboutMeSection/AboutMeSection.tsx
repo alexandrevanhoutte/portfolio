@@ -32,14 +32,6 @@ export default function AboutMeSection() {
               </div>
             </FadeIn>
           </div>
-          <div className={styles.expertiseCell}>
-            <FadeIn duration="0.8s" delay="0.16s" y={12}>
-              <p className={styles.expertise}>
-                Backend Platforms / Distributed Systems / Event-Driven
-                Architecture / Performance Optimization
-              </p>
-            </FadeIn>
-          </div>
         </div>
         <hr className={styles.divider} aria-hidden="true" />
       </div>

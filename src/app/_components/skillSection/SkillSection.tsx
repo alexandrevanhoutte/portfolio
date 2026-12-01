@@ -18,13 +18,6 @@ export default function SkillSection() {
               Technical Expertise
             </h2>
           </FadeIn>
-          <FadeIn duration="0.85s" delay="0.08s" y={14}>
-            <p className={styles.intro}>
-              Backend engineer working mainly with Go, PostgreSQL, and
-              Kubernetes. I also have production experience with TypeScript,
-              NestJS, GraphQL, and AWS.
-            </p>
-          </FadeIn>
         </header>
 
         <FadeIn duration="0.9s" delay="0.16s" y={16}>
