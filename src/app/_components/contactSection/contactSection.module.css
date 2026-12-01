@@ -253,7 +253,7 @@
   min-height: 3.25rem;
   min-width: 0;
   box-sizing: border-box;
-  border: 1px solid rgb(var(--color-accent-rgb) / 0.28);
+  border: 1px solid rgb(var(--color-accent-rgb) / 0.6);
   border-radius: 0.75rem;
   padding: 0.85rem 1rem;
   color: var(--color-text-primary);
