@@ -162,7 +162,7 @@ export default function MobileNavigation() {
     <>
       <div className={styles.mobileHeader}>
         <a href="#top" className={styles.mobileBrand}>
-          AV / 2026
+          AV<span className={styles.brandDot}>.</span>
         </a>
         <button
           ref={menuButtonRef}

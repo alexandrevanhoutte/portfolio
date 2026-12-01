@@ -9,15 +9,12 @@
   transition: transform 180ms ease;
 }
 
-.actionLink[data-action-icon="internal"]:is(:hover, :focus-visible) .icon {
-  transform: translateX(2px);
-}
-
 .actionLink[data-action-icon="external"]:is(:hover, :focus-visible) .icon {
   transform: translate(2px, -2px);
 }
 
-.actionLink[data-action-icon="download"]:is(:hover, :focus-visible) .icon {
+.actionLink[data-action-icon="download"]:is(:hover, :focus-visible) .icon,
+.actionLink[data-action-icon="down"]:is(:hover, :focus-visible) .icon {
   transform: translateY(2px);
 }
 
@@ -28,5 +25,9 @@
 @media (prefers-reduced-motion: reduce) {
   .icon {
     transition: none;
+  }
+
+  .actionLink[data-action-icon]:is(:hover, :focus-visible) .icon {
+    transform: none;
   }
 }

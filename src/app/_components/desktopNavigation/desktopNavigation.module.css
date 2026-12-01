@@ -52,11 +52,16 @@
   flex: 0 0 auto;
 
   color: var(--color-text-primary);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
   white-space: nowrap;
   text-decoration: none;
+}
+
+.brandDot {
+  color: var(--color-accent);
 }
 
 .navigationList {

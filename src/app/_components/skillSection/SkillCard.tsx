@@ -8,7 +8,6 @@ interface SkillCardProps {
 export default function SkillCard({ group }: SkillCardProps) {
   return (
     <article className={styles.card}>
-      <p className={styles.cardCategory}>{group.category}</p>
       <h3 className={styles.cardTitle}>{group.title}</h3>
       <p className={styles.skillList}>
         {group.skills.map((skill, index) => (

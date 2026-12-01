@@ -31,7 +31,7 @@ export default function SkillSection() {
         <FadeIn duration="0.9s" delay="0.16s" y={16}>
           <div className={styles.skillsGrid}>
             {skillGroups.map((group) => (
-              <SkillCard key={group.category} group={group} />
+              <SkillCard key={group.title} group={group} />
             ))}
           </div>
         </FadeIn>
