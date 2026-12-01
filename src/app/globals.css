@@ -19,9 +19,7 @@
   --color-success: #c3c79a;
   --color-error: #e6a79b;
 
-  --color-aurora-start: #141c26;
-  --color-aurora-mid: #0e141c;
-  --color-aurora-end: #0a0e13;
+  --color-skip-link-background: #141c26;
 
   --color-border-rgb: 147 163 178;
   --color-divider: rgb(var(--color-border-rgb) / 0.25);
