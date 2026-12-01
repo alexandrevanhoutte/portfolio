@@ -14,9 +14,6 @@ export default function SkillSection() {
       <div className={styles.container}>
         <hr className={styles.divider} aria-hidden="true" />
         <header className={styles.sectionHeader}>
-          <FadeIn duration="0.8s" y={10}>
-            <span className={styles.number}>03</span>
-          </FadeIn>
           <FadeIn duration="0.9s" delay="0.12s" y={16}>
             <h2 className={styles.heading} id="skills-title">
               Technical Expertise

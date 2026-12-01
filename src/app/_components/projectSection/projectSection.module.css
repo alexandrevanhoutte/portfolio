@@ -15,29 +15,13 @@
 }
 
 .sectionIntro {
-  display: grid;
-  grid-template-columns: minmax(0, 680px) minmax(300px, 1fr);
-  grid-template-areas:
-    "number heading"
-    "intro heading";
-  column-gap: clamp(64px, 8vw, 140px);
-  align-items: start;
-  padding: clamp(6rem, 8vw, 7.5rem) 0 3.5rem;
-}
-
-.number {
-  grid-area: number;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-accent);
-  letter-spacing: 0.08em;
+  padding: var(--section-space) 0 var(--section-content-gap);
 }
 
 .heading {
-  grid-area: heading;
-  margin: -2.25rem 0 0;
-  text-align: right;
-  font-size: clamp(3.25rem, 4.2vw, 4rem);
+  margin: 0;
+  text-align: left;
+  font-size: var(--section-heading-size);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -45,9 +29,8 @@
 }
 
 .intro {
-  grid-area: intro;
   max-width: 680px;
-  margin: 2.5rem 0 0;
+  margin: var(--section-heading-gap) 0 0;
   color: var(--color-text-secondary);
   font-size: clamp(1.1rem, 1.35vw, 1.25rem);
   line-height: 1.55;
@@ -171,7 +154,7 @@
   align-items: center;
   justify-content: center;
   gap: 1.5rem;
-  margin: 2.5rem 0 clamp(6rem, 8vw, 7.5rem);
+  margin: 2.5rem 0 var(--section-space);
   color: var(--color-accent);
   font-size: 0.8125rem;
   letter-spacing: 0.08em;
@@ -213,40 +196,15 @@
     width: calc(100% - 64px);
   }
 
-  .sectionIntro {
-    grid-template-columns: minmax(0, 1fr) minmax(260px, 1fr);
-    column-gap: 3rem;
-    padding: clamp(5rem, 7vw, 6rem) 0 3rem;
-  }
+}
 
-  .heading {
-    margin-top: -1.75rem;
-    font-size: clamp(2.75rem, 4vw, 3.5rem);
+@media screen and (max-width: 768px) {
+  .container {
+    width: calc(100% - 40px);
   }
 }
 
 @media screen and (max-width: 767px) {
-  .container {
-    width: calc(100% - 40px);
-  }
-
-  .sectionIntro {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 4.5rem 0 2.5rem;
-  }
-
-  .heading {
-    margin: 0;
-    text-align: left;
-    font-size: clamp(2.5rem, 8vw, 3.25rem);
-  }
-
-  .intro {
-    margin-top: 0;
-  }
-
   .projectsGrid {
     grid-template-columns: 1fr;
     gap: 1rem;
@@ -257,7 +215,7 @@
   }
 
   .pagination {
-    margin: 2rem 0 4.5rem;
+    margin: 2rem 0 var(--section-space);
   }
 }
 

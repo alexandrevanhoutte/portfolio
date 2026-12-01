@@ -27,6 +27,11 @@
   --color-divider-faint: rgb(var(--color-border-rgb) / 0.35);
 
   --color-shadow-rgb: 0 0 0;
+
+  --section-space: clamp(6rem, 8vw, 7.5rem);
+  --section-heading-gap: 2rem;
+  --section-content-gap: 3.5rem;
+  --section-heading-size: clamp(3.25rem, 4.2vw, 4rem);
 }
 
 html {
@@ -55,8 +60,31 @@ body {
 }
 
 @media screen and (max-width: 1023px) {
+  :root {
+    --section-space: clamp(5rem, 7vw, 6rem);
+    --section-content-gap: 3rem;
+    --section-heading-size: clamp(2.75rem, 4vw, 3.5rem);
+  }
+
   [data-section] {
     scroll-margin-top: 5.4rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  :root {
+    --section-space: 4.5rem;
+    --section-heading-gap: 1.5rem;
+    --section-content-gap: 2.5rem;
+    --section-heading-size: clamp(2.5rem, 8vw, 3.25rem);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  :root {
+    --section-space: 3.5rem;
+    --section-content-gap: 2rem;
+    --section-heading-size: clamp(2.25rem, 8vw, 3rem);
   }
 }
 

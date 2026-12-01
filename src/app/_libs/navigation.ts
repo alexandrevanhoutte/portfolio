@@ -1,5 +1,4 @@
 export interface NavigationItem {
-  number: string;
   label: string;
   description: string;
   href: string;
@@ -7,31 +6,26 @@ export interface NavigationItem {
 
 export const navigationItems: NavigationItem[] = [
   {
-    number: "01",
     label: "About",
     description: "Background & approach",
     href: "#about-me",
   },
   {
-    number: "02",
     label: "Experience",
     description: "Roles, systems & impact",
     href: "#experiences",
   },
   {
-    number: "03",
     label: "Technical Expertise",
     description: "Stack & engineering focus",
     href: "#skills",
   },
   {
-    number: "04",
     label: "Projects",
     description: "Selected work",
     href: "#projects",
   },
   {
-    number: "05",
     label: "Contact",
     description: "Start a conversation",
     href: "#contact",

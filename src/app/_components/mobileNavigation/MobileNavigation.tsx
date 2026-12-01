@@ -197,7 +197,6 @@ export default function MobileNavigation() {
                 }
                 style={{ "--menu-index": index } as CSSProperties}
               >
-                <span className={styles.mobileMenuNumber}>{item.number}</span>
                 <span className={styles.mobileMenuContent}>
                   <span className={styles.mobileMenuLabel}>{item.label}</span>
                   <span className={styles.mobileMenuDescription}>

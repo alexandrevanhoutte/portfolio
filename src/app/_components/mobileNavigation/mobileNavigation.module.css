@@ -61,10 +61,7 @@
 
 .mobileMenuLink {
   position: relative;
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  gap: 1rem;
-  align-items: start;
+  display: block;
   padding: 1.4rem 0;
   border-bottom: 1px solid rgb(var(--color-accent-rgb) / 0.18);
   color: inherit;
@@ -105,14 +102,6 @@
 
 .mobileMenuLink:focus-visible .mobileMenuContent {
   transform: translateX(0.35rem);
-}
-
-.mobileMenuNumber {
-  margin-top: 0.45rem;
-  color: var(--color-accent);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
 }
 
 .mobileMenuContent {

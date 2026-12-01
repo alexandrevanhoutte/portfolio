@@ -15,39 +15,22 @@
 }
 
 .sectionHeader {
-  display: grid;
-  grid-template-columns: minmax(0, 680px) minmax(300px, 1fr);
-  grid-template-areas:
-    "number heading"
-    "intro intro";
-  column-gap: clamp(64px, 8vw, 140px);
-  align-items: start;
-  padding: clamp(6rem, 8vw, 7.5rem) 0 3.5rem;
-}
-
-.number {
-  grid-area: number;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-accent);
-  letter-spacing: 0.08em;
+  padding: var(--section-space) 0 var(--section-content-gap);
 }
 
 .heading {
-  grid-area: heading;
-  margin: -2.25rem 0 0;
+  margin: 0;
   color: var(--color-text-primary);
-  font-size: clamp(3.25rem, 4.2vw, 4rem);
+  font-size: var(--section-heading-size);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.04em;
-  text-align: right;
+  text-align: left;
 }
 
 .intro {
-  grid-area: intro;
   max-width: 680px;
-  margin: 2.5rem 0 0;
+  margin: var(--section-heading-gap) 0 0;
   color: var(--color-text-secondary);
   font-size: clamp(1.1rem, 1.35vw, 1.25rem);
   line-height: 1.55;
@@ -57,7 +40,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(20px, 3vw, 32px);
-  margin: 1rem 0 4.5rem;
+  margin: 0 0 var(--section-space);
 }
 
 .card {
@@ -109,17 +92,6 @@
     width: calc(100% - 64px);
   }
 
-  .sectionHeader {
-    grid-template-columns: minmax(0, 1fr) minmax(260px, 1fr);
-    column-gap: 3rem;
-    padding: clamp(5rem, 7vw, 6rem) 0 3rem;
-  }
-
-  .heading {
-    margin-top: -1.75rem;
-    font-size: clamp(2.75rem, 4vw, 3.5rem);
-  }
-
   .skillsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -130,21 +102,7 @@
     width: calc(100% - 40px);
   }
 
-  .sectionHeader {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 4.5rem 0 2.5rem;
-  }
-
-  .heading {
-    margin: 0;
-    font-size: clamp(2.5rem, 8vw, 3.25rem);
-    text-align: left;
-  }
-
   .intro {
-    margin-top: 0;
     font-size: 1rem;
   }
 
@@ -154,14 +112,6 @@
 }
 
 @media screen and (max-width: 480px) {
-  .sectionHeader {
-    padding: 3.5rem 0 2rem;
-  }
-
-  .heading {
-    font-size: clamp(2.25rem, 8vw, 3rem);
-  }
-
   .card {
     min-height: auto;
     padding: 1rem;
