@@ -10,11 +10,25 @@ const sectionHashes = new Set(navigationItems.map((item) => item.href));
 
 export default function MobileNavigation() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const previousOverflowRef = useRef<string>("");
   const wasMenuOpenRef = useRef(false);
   const restoreFocusRef = useRef(true);
   const pendingNavigationRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const updateScrolledState = () => {
+      setIsScrolled(window.scrollY > 24);
+    };
+
+    updateScrolledState();
+    window.addEventListener("scroll", updateScrolledState, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", updateScrolledState);
+    };
+  }, []);
 
   const closeMenu = useCallback(({ restoreFocus = true } = {}) => {
     restoreFocusRef.current = restoreFocus;
@@ -160,7 +174,11 @@ export default function MobileNavigation() {
 
   return (
     <>
-      <div className={styles.mobileHeader}>
+      <div
+        className={`${styles.mobileHeader} ${
+          isScrolled ? styles.mobileHeaderScrolled : ""
+        }`}
+      >
         <a href="#top" className={styles.mobileBrand}>
           AV<span className={styles.brandDot}>.</span>
         </a>
