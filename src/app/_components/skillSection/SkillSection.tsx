@@ -1,6 +1,5 @@
 import { FadeIn } from "@/app/_components/fadeIn/FadeIn";
-import SkillCard from "@/app/_components/skillSection/SkillCard";
-import { skillGroups } from "@/app/_libs/skills";
+import { engineeringFocus, stackGroups } from "@/app/_libs/skills";
 import styles from "./skills.module.css";
 
 export default function SkillSection() {
@@ -29,10 +28,34 @@ export default function SkillSection() {
         </header>
 
         <FadeIn duration="0.9s" delay="0.16s" y={16}>
-          <div className={styles.skillsGrid}>
-            {skillGroups.map((group) => (
-              <SkillCard key={group.title} group={group} />
-            ))}
+          <div className={styles.expertiseLayout}>
+            <div className={styles.stack}>
+              {stackGroups.map((group) => (
+                <div key={group.title}>
+                  <h3 className={styles.groupTitle}>{group.title}</h3>
+                  <p className={styles.skillList}>
+                    {group.skills.map((skill, index) => (
+                      <span key={skill}>
+                        {index > 0 && (
+                          <span className={styles.separator}> · </span>
+                        )}
+                        {skill}
+                      </span>
+                    ))}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className={styles.secondary}>
+              <div>
+                <h3 className={styles.groupTitle}>{engineeringFocus.title}</h3>
+                <ul className={styles.focusList}>
+                  {engineeringFocus.skills.map((skill) => (
+                    <li key={skill}>{skill}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </FadeIn>
 

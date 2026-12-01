@@ -29,62 +29,76 @@
 }
 
 .intro {
-  max-width: 680px;
+  max-width: 800px;
   margin: var(--section-heading-gap) 0 0;
   color: var(--color-text-secondary);
   font-size: clamp(1.1rem, 1.35vw, 1.25rem);
   line-height: 1.55;
 }
 
-.skillsGrid {
+.expertiseLayout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 32px);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   margin: 0 0 var(--section-space);
 }
 
-.card {
+.stack {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  min-height: 112px;
-  padding: 1.15rem 1.25rem;
-  border: 1px solid rgb(var(--color-accent-rgb) / 0.36);
-  border-radius: 0.4rem;
-  background-color: rgb(var(--color-surface-alt-rgb) / 0.72);
+  gap: clamp(1.44rem, 2.05vw, 1.84rem);
+  padding-right: clamp(2rem, 5vw, 5rem);
 }
 
-@media (hover: hover) {
-  .card:hover {
-    border-color: rgb(var(--color-accent-rgb) / 0.68);
-  }
+.secondary {
+  position: relative;
+  align-self: start;
+  padding-left: clamp(2rem, 4vw, 4rem);
 }
 
-.cardTitle {
+.secondary::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-left: 1px solid var(--color-divider);
+  content: "";
+}
+
+.groupTitle {
   margin: 0;
-  color: var(--color-text-primary);
-  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
-  line-height: 1.2;
+  color: var(--color-accent);
+  font-size: clamp(1.125rem, 1.4vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .skillList {
-  margin: 0.7rem 0 0;
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
-  line-height: 1.55;
+  margin: 0.75rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.75;
 }
 
 .separator {
-  color: var(--color-accent);
+  padding: 0 0.15em;
+}
+
+.focusList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-primary);
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 @media screen and (max-width: 1023px) {
   .container {
     width: calc(100% - 64px);
-  }
-
-  .skillsGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -97,14 +111,21 @@
     font-size: 1rem;
   }
 
-  .skillsGrid {
+  .expertiseLayout {
     grid-template-columns: 1fr;
   }
-}
 
-@media screen and (max-width: 480px) {
-  .card {
-    min-height: auto;
-    padding: 1rem;
+  .stack {
+    padding-right: 0;
+  }
+
+  .secondary {
+    margin-top: 2.5rem;
+    padding: 2.5rem 0 0;
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .secondary::before {
+    display: none;
   }
 }
