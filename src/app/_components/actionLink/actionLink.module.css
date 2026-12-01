@@ -26,4 +26,8 @@
   .icon {
     transition: none;
   }
+
+  .actionLink[data-action-icon]:is(:hover, :focus-visible) .icon {
+    transform: none;
+  }
 }
