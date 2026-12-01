@@ -103,7 +103,7 @@ export default function ExperienceElement({
                 >
                   {isExpanded
                     ? "Show less"
-                    : `See ${remainingCount} more contributions`}
+                    : `See ${remainingCount} more contribution${remainingCount === 1 ? "" : "s"}`}
                   <ChevronDown
                     aria-hidden="true"
                     className={`${styles.toggleIcon} ${

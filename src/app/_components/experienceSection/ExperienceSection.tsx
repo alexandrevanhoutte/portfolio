@@ -36,7 +36,7 @@ const experiences: Experience[] = [
       },
       {
         text: "Contributed to a ClickHouse-to-TimescaleDB migration that reduced database costs.",
-        outcome: "−$2,000/month",
+        outcome: "−$2,000/month (approx.)",
       },
       {
         text: "Optimized annual report queries.",
