@@ -56,45 +56,34 @@
 .projectsGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  gap: 3rem 2rem;
 }
 
 .projectCard {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  overflow: hidden;
-  border: 1px solid rgb(var(--color-accent-rgb) / 0.25);
-  border-radius: 0.75rem;
-  background-color: rgb(var(--color-background-rgb) / 0.68);
-  transition: border-color 180ms ease;
-}
-
-.projectCard:hover {
-  border-color: rgb(var(--color-accent-rgb) / 0.62);
 }
 
 .imageFrame {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  border: 1px solid var(--color-divider);
+  border-radius: 0.5rem;
   background-color: var(--color-surface-alt);
 }
 
 .image {
   object-fit: cover;
-  transition: transform 220ms ease;
-}
-
-.projectCard:hover .image {
-  transform: scale(1.015);
+  object-position: center;
 }
 
 .cardBody {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 1.125rem 1.25rem 1.25rem;
+  padding-top: 1.125rem;
 }
 
 .projectName {
@@ -106,22 +95,30 @@
 }
 
 .description {
-  display: -webkit-box;
-  overflow: hidden;
   margin: 0.75rem 0 0;
   color: var(--color-text-secondary);
   font-size: 1rem;
   line-height: 1.5;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
 }
 
 .technologies {
-  margin: 0;
-  color: var(--color-accent);
-  font-size: 0.8125rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
   line-height: 1.5;
-  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+}
+
+.technologies li:not(:last-child)::after {
+  content: "·";
+  margin-left: 0.5rem;
+  color: var(--color-accent);
 }
 
 .links {
@@ -191,6 +188,53 @@
   cursor: not-allowed;
 }
 
+@media screen and (min-width: 768px) {
+  @supports (grid-template-rows: subgrid) {
+    .projectsGrid {
+      row-gap: 0;
+    }
+
+    .projectCard {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+      padding-bottom: 3rem;
+    }
+
+    .imageFrame {
+      grid-row: 1;
+    }
+
+    .cardBody {
+      display: grid;
+      grid-row: 2 / span 4;
+      grid-template-rows: subgrid;
+    }
+
+    .projectName {
+      grid-row: 1;
+    }
+
+    .description {
+      grid-row: 2;
+    }
+
+    .technologies {
+      grid-row: 3;
+      align-content: start;
+    }
+
+    .links {
+      grid-row: 4;
+    }
+
+    .projectCard:nth-last-child(-n + 2):nth-child(odd),
+    .projectCard:last-child {
+      padding-bottom: 0;
+    }
+  }
+}
+
 @media screen and (max-width: 1023px) {
   .container {
     width: calc(100% - 64px);
@@ -207,11 +251,7 @@
 @media screen and (max-width: 767px) {
   .projectsGrid {
     grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .cardBody {
-    padding: 1rem;
+    gap: 2rem;
   }
 
   .pagination {
@@ -221,9 +261,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .projectsTrack,
-  .image,
-  .projectCard,
   .pagination button svg {
     transition: none;
+  }
+
+  .pagination button:is(:hover, :focus-visible) svg {
+    transform: none;
   }
 }

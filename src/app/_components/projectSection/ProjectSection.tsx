@@ -156,37 +156,57 @@ export default function ProjectSection() {
                 <div className={styles.projectsGrid}>
                   {page.map((project) => (
                     <article className={styles.projectCard} key={project.id}>
-                      <div className={styles.imageFrame}>
-                        <Image
-                          className={styles.image}
-                          src={project.pictureUrl}
-                          fill
-                          sizes="(max-width: 767px) 100vw, (max-width: 1380px) 50vw, 660px"
-                          alt={`${project.name} project screenshot`}
-                        />
-                      </div>
+                      {project.pictureUrl && (
+                        <div className={styles.imageFrame}>
+                          <Image
+                            className={styles.image}
+                            src={project.pictureUrl}
+                            fill
+                            style={{ objectPosition: project.picturePosition }}
+                            sizes="(max-width: 767px) 100vw, (max-width: 1380px) 50vw, 660px"
+                            alt={`${project.name} project image`}
+                          />
+                        </div>
+                      )}
                       <div className={styles.cardBody}>
                         <h3 className={styles.projectName}>{project.name}</h3>
                         <p className={styles.description}>
                           {project.description}
                         </p>
-                        <p className={styles.technologies}>
-                          {project.mainStacks.slice(0, 4).join(" / ")}
-                        </p>
-                        {project.url ? (
+                        {project.technologies.length > 0 && (
+                          <ul
+                            className={styles.technologies}
+                            aria-label={`Technologies used for ${project.name}`}
+                          >
+                            {project.technologies.map((technology) => (
+                              <li key={technology}>{technology}</li>
+                            ))}
+                          </ul>
+                        )}
+                        {(project.githubUrl || project.websiteUrl) && (
                           <div className={styles.links}>
-                            <ActionLink
-                              href={project.url}
-                              external
-                              aria-label={`View ${project.name} project`}
-                              tabIndex={
-                                pageIndex === safeCurrentPage ? 0 : -1
-                              }
-                            >
-                              View project
-                            </ActionLink>
+                            {project.githubUrl && (
+                              <ActionLink
+                                href={project.githubUrl}
+                                external
+                                aria-label={`View ${project.name} on GitHub`}
+                                tabIndex={pageIndex === safeCurrentPage ? 0 : -1}
+                              >
+                                GitHub
+                              </ActionLink>
+                            )}
+                            {project.websiteUrl && (
+                              <ActionLink
+                                href={project.websiteUrl}
+                                external
+                                aria-label={`View ${project.name} project`}
+                                tabIndex={pageIndex === safeCurrentPage ? 0 : -1}
+                              >
+                                View project
+                              </ActionLink>
+                            )}
                           </div>
-                        ) : null}
+                        )}
                       </div>
                     </article>
                   ))}

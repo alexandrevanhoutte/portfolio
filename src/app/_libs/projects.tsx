@@ -1,10 +1,15 @@
 export interface Project {
   id: number;
   name: string;
-  url?: string;
+  category?: "professional" | "personal" | "academic";
+  status?: string;
+  githubUrl?: string;
+  websiteUrl?: string;
+  caseStudyHref?: string;
   description: string;
-  pictureUrl: string;
-  mainStacks: string[];
+  pictureUrl?: string;
+  picturePosition?: string;
+  technologies: string[];
 }
 
 export const projects: Project[] = [
@@ -14,7 +19,7 @@ export const projects: Project[] = [
       description:
         "A platform that helps stores sell unsold food instead of throwing it away.",
       pictureUrl: "/project-picture/saveeat.png",
-      mainStacks: [
+      technologies: [
         "NestJS",
         "PostgreSQL",
         "Azure App Service",
@@ -28,7 +33,7 @@ export const projects: Project[] = [
       description:
         "A collaboration platform for construction teams, focused on communication and approval workflows.",
       pictureUrl: "/project-picture/construckit.png",
-      mainStacks: [
+      technologies: [
         "NestJS",
         "PostgreSQL",
         "Azure App Service",
@@ -42,7 +47,7 @@ export const projects: Project[] = [
       description:
         "Easily create and send tasks, notes, and reminders to your favorite productivity apps.",
       pictureUrl: "/project-picture/markurz.png",
-      mainStacks: [
+      technologies: [
         "NestJS",
         "PostgreSQL",
         "Azure App Service",
@@ -56,7 +61,7 @@ export const projects: Project[] = [
       description:
         "A tool for running building-feasibility calculations from 3D models without writing code.",
       pictureUrl: "/project-picture/deepform.png",
-      mainStacks: [
+      technologies: [
         "NestJS",
         "PostgreSQL",
         "AWS Lambda",
@@ -72,7 +77,7 @@ export const projects: Project[] = [
       description:
         "A platform for designers to discover materials and request orders from multiple vendors in one place.",
       pictureUrl: "/project-picture/builderful.png",
-      mainStacks: [
+      technologies: [
         "NestJS",
         "PostgreSQL",
         "AWS CloudFront",
@@ -87,7 +92,7 @@ export const projects: Project[] = [
       description:
         "A Python library for preprocessing Korean content, managing crawled data, and viewing daily collection statistics.",
       pictureUrl: "/project-picture/mos-nlp.webp",
-      mainStacks: ["Python", "Flask, then FastAPI", "PyPI Server", "Jenkins"],
+      technologies: ["Python", "Flask, then FastAPI", "PyPI Server", "Jenkins"],
     },
     {
       id: 2,
@@ -95,24 +100,24 @@ export const projects: Project[] = [
       description:
         "A mobile virtual-reality game using Google Cardboard and a smartwatch as input devices.",
       pictureUrl: "/project-picture/spirit-hunter.png",
-      mainStacks: ["Android", "C++"],
+      technologies: ["Android", "C++"],
     },
     {
       id: 1,
       name: "Cells Runner",
-      url: "https://v3.globalgamejam.org/2018/games/cells-runner",
+      websiteUrl: "https://v3.globalgamejam.org/2018/games/cells-runner",
       description:
         "A 2–4 player game set inside the human bloodstream, created during Global Game Jam 2018 for the theme “Transmission.”",
       pictureUrl: "/project-picture/cells-runner.png",
-      mainStacks: ["Unity", "C#"],
+      technologies: ["Unity", "C#"],
     },
     {
       id: 0,
       name: "Portfolio",
-      url: "https://www.alexandrevanhoutte.com",
+      websiteUrl: "https://www.alexandrevanhoutte.com",
       description:
         "The portfolio you are currently viewing, built with Next.js and TypeScript.",
       pictureUrl: "/project-picture/portfolio.png",
-      mainStacks: ["TypeScript", "Next.js", "HTML", "CSS"],
+      technologies: ["TypeScript", "Next.js", "HTML", "CSS"],
     },
   ];
