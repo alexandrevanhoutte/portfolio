@@ -95,10 +95,9 @@
 
 .emailLink,
 .copyEmailButton {
-  color: var(--color-accent);
+  color: var(--color-text-secondary);
   font: inherit;
   font-size: 0.9375rem;
-  font-weight: 600;
   text-decoration: none;
   transition: color 180ms ease;
 }
@@ -151,7 +150,14 @@
 
 .emailLink:hover,
 .copyEmailButton:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-accent);
+}
+
+.copyEmailButton svg,
+.socialLinks a svg,
+.downloadLink svg {
+  color: currentColor;
+  stroke: currentColor;
 }
 
 .copyStatus {
@@ -193,28 +199,26 @@
 }
 
 .socialLinks a {
-  color: var(--color-accent);
+  color: var(--color-text-secondary);
   font-size: 0.9375rem;
-  font-weight: 600;
   text-decoration: none;
   transition: color 180ms ease;
 }
 
 .socialLinks a:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-accent);
 }
 
 .downloadLink {
   align-self: flex-start;
-  color: var(--color-accent);
+  color: var(--color-text-secondary);
   font-size: 0.9375rem;
-  font-weight: 600;
   text-decoration: none;
   transition: color 180ms ease;
 }
 
 .downloadLink:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-accent);
 }
 
 .form {
