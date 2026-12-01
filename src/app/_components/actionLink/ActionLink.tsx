@@ -1,5 +1,5 @@
 import {
-  ArrowRight,
+  ArrowDown,
   ArrowUp,
   ArrowUpRight,
   Download,
@@ -7,7 +7,7 @@ import {
 import { ComponentPropsWithoutRef, ReactNode } from "react";
 import styles from "./actionLink.module.css";
 
-type ActionLinkIcon = "internal" | "external" | "download" | "up";
+type ActionLinkIcon = "external" | "download" | "up" | "down";
 
 interface ActionLinkProps extends ComponentPropsWithoutRef<"a"> {
   children: ReactNode;
@@ -16,10 +16,10 @@ interface ActionLinkProps extends ComponentPropsWithoutRef<"a"> {
 }
 
 const actionIcons = {
-  internal: ArrowRight,
   external: ArrowUpRight,
   download: Download,
   up: ArrowUp,
+  down: ArrowDown,
 };
 
 export default function ActionLink({

@@ -42,7 +42,7 @@ export default function DesktopNavigation() {
             navigateToSection("#top");
           }}
         >
-          AV / 2026
+          AV<span className={styles.brandDot}>.</span>
         </a>
 
         <ul className={styles.navigationList}>

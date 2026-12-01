@@ -13,7 +13,6 @@ export default function HeaderSection() {
         <div className={styles.heroBody}>
           <FadeIn duration="0.9s" y={12}>
             <div className={styles.heroContent}>
-              <p className={styles.eyebrow}>BACKEND ENGINEERING</p>
               <h1 className={styles.name}>Alexandre Vanhoutte</h1>
               <p className={styles.title}>Senior Backend Engineer</p>
               <p className={styles.intro}>
@@ -27,7 +26,7 @@ export default function HeaderSection() {
                 <ActionLink
                   href="#about-me"
                   className={styles.ctaPrimary}
-                  icon="internal"
+                  icon="down"
                   onClick={(event) => {
                     event.preventDefault();
                     navigateToSection("#about-me");

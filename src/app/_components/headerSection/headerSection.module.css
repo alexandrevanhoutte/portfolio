@@ -37,15 +37,6 @@
   transform: translateY(-3vh);
 }
 
-.eyebrow {
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--color-accent);
-  margin: 0 0 1.625rem;
-}
-
 .name {
   font-size: clamp(4.75rem, 6.5vw, 7rem);
   font-weight: 700;
@@ -147,10 +138,6 @@
     transform: none;
   }
 
-  .eyebrow {
-    margin-bottom: 1.25rem;
-  }
-
   .name {
     margin-bottom: 0.75rem;
   }
@@ -161,12 +148,6 @@
 }
 
 @media screen and (max-width: 480px) {
-  .eyebrow {
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    margin-bottom: 1rem;
-  }
-
   .name {
     font-size: clamp(3rem, 10vw, 3.625rem);
     margin-bottom: 0.6rem;
