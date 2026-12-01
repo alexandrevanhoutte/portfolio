@@ -3,46 +3,62 @@ export interface SkillGroup {
   skills: string[];
 }
 
-export const skillGroups: SkillGroup[] = [
+export const stackGroups: SkillGroup[] = [
   {
-    title: "Backend Technologies",
-    skills: ["Go", "Node.js", "TypeScript", "NestJS"],
-  },
-  {
-    title: "Backend Engineering",
+    title: "Backend",
     skills: [
+      "Go",
+      "TypeScript",
+      "NestJS",
+      "Node.js",
+      "REST",
+      "GraphQL",
+      "gRPC",
+      "Protobuf",
       "API Design",
-      "Authentication",
-      "Multi-tenancy",
-      "Calculation Workflows",
-      "Performance Optimization",
     ],
   },
   {
-    title: "APIs and Contracts",
-    skills: ["REST", "GraphQL", "gRPC", "Protobuf"],
+    title: "Data",
+    skills: [
+      "PostgreSQL",
+      "TimescaleDB",
+      "ClickHouse",
+      "Elasticsearch",
+      "Neo4j",
+      "Redis",
+    ],
   },
   {
-    title: "Data and Search",
-    skills: ["PostgreSQL", "TimescaleDB", "Elasticsearch", "Neo4j", "Redis"],
-  },
-  {
-    title: "Events and Workflows",
-    skills: ["Redpanda", "Temporal", "Event-Driven Processing"],
-  },
-  {
-    title: "Platform and Observability",
+    title: "Platform & Observability",
     skills: [
       "AWS",
-      "Docker",
       "Kubernetes",
+      "Docker",
       "GitHub Actions",
       "Argo CD",
       "Grafana",
     ],
   },
   {
+    title: "Event Streaming & Workflows",
+    skills: ["Kafka/Redpanda", "Temporal"],
+  },
+  {
     title: "AI & Developer Tools",
     skills: ["MCP", "OpenAI Codex", "OpenCode"],
   },
 ];
+
+export const engineeringFocus: SkillGroup = {
+  title: "Engineering Focus",
+  skills: [
+    "Distributed Systems",
+    "Event-Driven Architecture",
+    "Calculation Workflows",
+    "Time-Series Processing",
+    "Performance Optimization",
+    "Authentication",
+    "Multi-tenancy",
+  ],
+};
