@@ -14,6 +14,10 @@
   -webkit-backdrop-filter: blur(12px);
 }
 
+.mobileHeaderScrolled {
+  background: rgb(var(--color-background-rgb) / 0.98);
+}
+
 .mobileBrand {
   color: var(--color-text-primary);
   font-size: 1.5rem;

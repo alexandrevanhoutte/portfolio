@@ -34,7 +34,6 @@
 .heroContent {
   width: 100%;
   max-width: 75rem;
-  transform: translateY(-3vh);
 }
 
 .name {
@@ -57,14 +56,14 @@
 
 .intro {
   max-width: 34rem;
-  font-size: 1rem;
+  font-size: 1.125rem;
   line-height: 1.6;
   color: var(--color-text-muted);
   margin: 1.5rem 0 0;
 }
 
 .meta {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--color-text-muted);
   margin: 1rem 0 0;
 }
@@ -121,21 +120,25 @@
 
 @media screen and (min-width: 769px) {
   .hero {
+    min-height: 85vh;
+    min-height: 85svh;
     padding-top: 5rem;
   }
 }
 
 @media screen and (max-width: 768px) {
+  .hero {
+    min-height: 90vh;
+    min-height: 90svh;
+  }
+
   .container {
     width: calc(100% - 40px);
   }
 
   .heroBody {
     padding-top: 4.5rem;
-  }
-
-  .heroContent {
-    transform: none;
+    padding-bottom: 1.5rem;
   }
 
   .name {
@@ -169,8 +172,6 @@
   }
 
   .ctaRow {
-    flex-direction: column;
-    align-items: flex-start;
     gap: 1rem;
     margin-top: 1.75rem;
   }
