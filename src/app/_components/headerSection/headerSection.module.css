@@ -4,7 +4,7 @@
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  background-color: #1f2937;
+  background-color: var(--color-background);
 }
 
 .container {
@@ -18,7 +18,7 @@
 .divider {
   width: 100%;
   border: none;
-  border-top: 1px solid rgba(148, 163, 184, 0.25);
+  border-top: 1px solid var(--color-divider);
   margin: 0;
 }
 
@@ -43,7 +43,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  color: var(--accent-text);
+  color: var(--color-accent);
   margin: 0 0 1.625rem;
 }
 
@@ -52,7 +52,7 @@
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.055em;
-  color: #f8fafc;
+  color: var(--color-text-primary);
   margin: 0 0 1rem;
   white-space: nowrap;
 }
@@ -61,7 +61,7 @@
   font-size: clamp(1.2rem, 1.6vw, 1.45rem);
   font-weight: 500;
   line-height: 1.35;
-  color: #cbd5e1;
+  color: var(--color-text-secondary);
   margin: 1.75rem 0 0;
 }
 
@@ -69,13 +69,13 @@
   max-width: 34rem;
   font-size: 1rem;
   line-height: 1.6;
-  color: #a8b5c8;
+  color: var(--color-text-muted);
   margin: 1.5rem 0 0;
 }
 
 .meta {
   font-size: 0.875rem;
-  color: #94a3b8;
+  color: var(--color-text-muted);
   margin: 1rem 0 0;
 }
 
@@ -95,25 +95,25 @@
 
 .ctaPrimary {
   font-weight: 600;
-  color: #9dcee5;
+  color: var(--color-accent);
 }
 
 .ctaPrimary:hover {
-  color: #d8eff9;
+  color: var(--color-accent-hover);
 }
 
 .ctaSecondary {
   font-weight: 500;
-  color: #94a3b8;
+  color: var(--color-text-muted);
 }
 
 .ctaSecondary:hover {
-  color: #cbd5e1;
+  color: var(--color-text-secondary);
 }
 
 .ctaPrimary:focus-visible,
 .ctaSecondary:focus-visible {
-  outline: 2px solid #b9e0ef;
+  outline: 2px solid var(--color-accent-hover);
   outline-offset: 4px;
 }
 

@@ -1,6 +1,6 @@
 .experienceSection {
   width: 100%;
-  background-color: #1f2937;
+  background-color: var(--color-background);
   padding-bottom: clamp(6.25rem, 8vw, 7.5rem);
 }
 
@@ -20,7 +20,7 @@
 .number {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--accent-text);
+  color: var(--color-accent);
   letter-spacing: 0.08em;
 }
 
@@ -31,14 +31,14 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: #f8fafc;
+  color: var(--color-text-primary);
 }
 
 .timeline {
   --marker-size: 13px;
   --marker-top: 0.35rem;
   --timeline-x: 6px;
-  --divider-color: rgba(148, 163, 184, 0.25);
+  --divider-color: var(--color-divider);
 
   position: relative;
   display: flex;

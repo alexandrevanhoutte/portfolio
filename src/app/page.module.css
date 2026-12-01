@@ -4,30 +4,35 @@
   background:
     radial-gradient(
       65rem 36rem at 50% -4%,
-      rgba(78, 143, 181, 0.2),
+      rgb(var(--color-accent-rgb) / 0.2),
       transparent 70%
     ),
     radial-gradient(
       46rem 32rem at 88% 10%,
-      rgba(78, 143, 181, 0.22),
+      rgb(var(--color-accent-rgb) / 0.22),
       transparent 68%
     ),
     radial-gradient(
       44rem 30rem at 14% 38%,
-      rgba(78, 143, 181, 0.17),
+      rgb(var(--color-accent-rgb) / 0.17),
       transparent 72%
     ),
     radial-gradient(
       48rem 34rem at 78% 84%,
-      rgba(78, 143, 181, 0.16),
+      rgb(var(--color-accent-rgb) / 0.16),
       transparent 75%
     ),
     radial-gradient(
       40rem 26rem at 30% 78%,
-      rgba(78, 143, 181, 0.12),
+      rgb(var(--color-accent-rgb) / 0.12),
       transparent 73%
     ),
-    linear-gradient(160deg, #0f0f13 0%, #08080b 45%, #050507 100%);
+    linear-gradient(
+      160deg,
+      var(--color-aurora-start) 0%,
+      var(--color-aurora-mid) 45%,
+      var(--color-aurora-end) 100%
+    );
   isolation: isolate;
 }
 
@@ -39,15 +44,15 @@
   background:
     radial-gradient(
       55rem 28rem at 50% 0%,
-      rgba(78, 143, 181, 0.15),
+      rgb(var(--color-accent-rgb) / 0.15),
       transparent 70%
     ),
     radial-gradient(
       70rem 50rem at 50% 120%,
-      rgba(0, 0, 0, 0.58),
+      rgb(var(--color-shadow-rgb) / 0.58),
       transparent 78%
     ),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.42) 100%);
+    linear-gradient(180deg, rgb(var(--color-shadow-rgb) / 0.05) 0%, rgb(var(--color-shadow-rgb) / 0.42) 100%);
   z-index: 0;
 }
 
@@ -59,15 +64,15 @@
   background:
     repeating-linear-gradient(
       120deg,
-      rgba(78, 143, 181, 0.04) 0 1px,
+      rgb(var(--color-accent-rgb) / 0.04) 0 1px,
       transparent 1px 26px
     ),
     repeating-linear-gradient(
       30deg,
-      rgba(78, 143, 181, 0.028) 0 1px,
+      rgb(var(--color-accent-rgb) / 0.028) 0 1px,
       transparent 1px 34px
     ),
-    radial-gradient(rgba(78, 143, 181, 0.08) 0.6px, transparent 0.6px);
+    radial-gradient(rgb(var(--color-accent-rgb) / 0.08) 0.6px, transparent 0.6px);
   background-size: auto, auto, 4px 4px;
   opacity: 0.45;
   z-index: 0;
@@ -83,21 +88,21 @@
   top: -2.5rem;
   left: 1rem;
   padding: 0.5rem 1rem;
-  background-color: #0f0f13;
-  color: #f8fafc;
+  background-color: var(--color-aurora-start);
+  color: var(--color-text-primary);
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
   border-radius: 0.25rem;
-  border: 1px solid #7eabc4;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--color-accent);
+  box-shadow: 0 4px 12px rgb(var(--color-shadow-rgb) / 0.5);
   z-index: 1000;
   transition: top 150ms ease;
 }
 
 .skipLink:focus {
   top: 1rem;
-  outline: 2px solid #7eabc4;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
@@ -112,25 +117,30 @@
     background:
       radial-gradient(
         38rem 26rem at 50% -6%,
-        rgba(78, 143, 181, 0.16),
+        rgb(var(--color-accent-rgb) / 0.16),
         transparent 70%
       ),
       radial-gradient(
         28rem 22rem at 86% 9%,
-        rgba(78, 143, 181, 0.18),
+        rgb(var(--color-accent-rgb) / 0.18),
         transparent 68%
       ),
       radial-gradient(
         26rem 20rem at 12% 33%,
-        rgba(78, 143, 181, 0.15),
+        rgb(var(--color-accent-rgb) / 0.15),
         transparent 72%
       ),
       radial-gradient(
         32rem 24rem at 75% 86%,
-        rgba(78, 143, 181, 0.13),
+        rgb(var(--color-accent-rgb) / 0.13),
         transparent 75%
       ),
-      linear-gradient(160deg, #0f0f13 0%, #08080b 45%, #050507 100%);
+      linear-gradient(
+        160deg,
+        var(--color-aurora-start) 0%,
+        var(--color-aurora-mid) 45%,
+        var(--color-aurora-end) 100%
+      );
   }
 
   .content::after {
