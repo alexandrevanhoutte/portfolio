@@ -1,6 +1,5 @@
 .experienceSection {
   width: 100%;
-  background-color: var(--color-background);
   padding-bottom: clamp(6.25rem, 8vw, 7.5rem);
 }
 

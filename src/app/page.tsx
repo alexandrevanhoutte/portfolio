@@ -21,18 +21,22 @@ export default function Home() {
       <DesktopNavigation />
       <MobileNavigation />
 
-      <main id="main-content" tabIndex={-1}>
-        <div id="top" />
-        <div className={styles.content}>
-          <HeaderSection />
-          <AboutMeSection />
-          <ExperienceSection />
-          <SkillSection />
-          <ProjectSection />
-          <ContactSection />
+      <div className={styles.page}>
+        <div className={styles.pageContent}>
+          <main id="main-content" tabIndex={-1}>
+            <div id="top" />
+            <div className={styles.content}>
+              <HeaderSection />
+              <AboutMeSection />
+              <ExperienceSection />
+              <SkillSection />
+              <ProjectSection />
+              <ContactSection />
+            </div>
+          </main>
+          <FooterSection />
         </div>
-      </main>
-      <FooterSection />
+      </div>
     </>
   );
 }
