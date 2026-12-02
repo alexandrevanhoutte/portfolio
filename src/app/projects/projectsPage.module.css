@@ -5,17 +5,3 @@
 .sectionIntro {
   padding: 2rem 0 var(--section-content-gap);
 }
-
-.backLink {
-  padding-left: 0;
-}
-
-.backLink:is(:hover, :focus-visible) svg {
-  transform: translateX(-2px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .backLink:is(:hover, :focus-visible) svg {
-    transform: none;
-  }
-}

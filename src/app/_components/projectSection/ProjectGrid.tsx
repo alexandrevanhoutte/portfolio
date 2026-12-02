@@ -9,14 +9,16 @@ import styles from "./projectGrid.module.css";
 export default function ProjectGrid({
   items,
   headingLevel = "h3",
+  eagerImageCount = 0,
 }: {
   items: Project[];
   headingLevel?: "h2" | "h3";
+  eagerImageCount?: number;
 }) {
   const Heading = headingLevel;
   return (
     <div className={styles.projectsGrid}>
-      {items.map((project) => {
+      {items.map((project, index) => {
         const caseStudy = getCaseStudy(project.id);
         return (
           <article
@@ -31,6 +33,7 @@ export default function ProjectGrid({
                   fill
                   style={{ objectPosition: project.picturePosition }}
                   sizes="(max-width: 767px) 100vw, (max-width: 1380px) 50vw, 660px"
+                  loading={index < eagerImageCount ? "eager" : "lazy"}
                   alt={`${project.name} project image`}
                 />
               </div>

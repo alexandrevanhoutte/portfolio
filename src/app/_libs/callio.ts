@@ -20,7 +20,8 @@ export const callioProject: Project = {
 
 export const callioCaseStudy: CaseStudy = {
   id: callioProject.id,
-  title: "Callio",
+  title: callioProject.name,
+  seoTitle: "Callio - Real-Time AI Voice Assistant",
   introduction: "An AI receptionist you can talk to in real time",
   description,
   technologies,
@@ -28,7 +29,7 @@ export const callioCaseStudy: CaseStudy = {
   blocks: [
     {
       type: "section",
-      title: "01 — Why I built it",
+      title: "01 - Why I built it",
       paragraphs: [
         "Living in South Korea as a foreigner, I sometimes find phone calls difficult to handle in Korean. I wanted to see whether an AI assistant could answer on my behalf, understand why someone was calling and let me take over if needed.",
         "I built Callio to explore what models like Gemini and ChatGPT could do in this context. I started with a browser-based prototype rather than a real phone line, using Gemini Live to experiment with real-time conversations, audio streaming and interruptions.",
@@ -45,7 +46,7 @@ export const callioCaseStudy: CaseStudy = {
     },
     {
       type: "section",
-      title: "02 — How it works",
+      title: "02 - How it works",
       paragraphs: [],
       orderedList: [
         { label: "Start a call.", text: "The browser streams microphone audio to the Go backend." },
@@ -66,6 +67,7 @@ export const callioCaseStudy: CaseStudy = {
             width: 900,
             height: 1010,
             wide: true,
+            loading: "eager",
           },
         },
         {
@@ -85,7 +87,7 @@ export const callioCaseStudy: CaseStudy = {
     },
     {
       type: "section",
-      title: "03 — The interesting parts",
+      title: "03 - The interesting parts",
       paragraphs: [],
       subsections: [
         {
@@ -151,7 +153,7 @@ export const callioCaseStudy: CaseStudy = {
     },
     {
       type: "section",
-      title: "04 — Where it stands",
+      title: "04 - Where it stands",
       paragraphs: [
         "Callio supports live voice conversations, transcripts, simulated handoffs and structured summaries in French, English and Korean.",
         "It runs locally in a single Go process, with no real phone integration, account system or persistent call history.",

@@ -111,7 +111,7 @@ export const projects: Project[] = [
       name: "Cells Runner",
       websiteUrl: "https://v3.globalgamejam.org/2018/games/cells-runner",
       description:
-        "A 2–4 player game set inside the human bloodstream, created during Global Game Jam 2018 for the theme “Transmission.”",
+        "A 2-4 player game set inside the human bloodstream, created during Global Game Jam 2018 for the theme “Transmission.”",
       pictureUrl: "/project-picture/cells-runner.png",
       technologies: ["Unity", "C#"],
     },

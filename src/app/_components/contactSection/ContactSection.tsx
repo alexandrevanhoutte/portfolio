@@ -171,7 +171,7 @@ export default function ContactSection() {
 
       setFeedback({
         tone: "success",
-        message: "Thanks — your message has been sent.",
+        message: "Thanks - your message has been sent.",
       });
       setFormData(initialFormData);
       setErrors({});

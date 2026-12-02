@@ -18,7 +18,7 @@
   </g>
   <g fill="#b8c2cc" font-family="sans-serif" font-size="18" text-anchor="middle">
     <text x="70" y="190">Request</text><text x="70" y="213">handoff</text>
-    <text x="205" y="218">Decline /</text><text x="205" y="241">no answer</text>
+    <text x="198" y="218" text-anchor="start">Decline /</text><text x="198" y="241" text-anchor="start">no answer</text>
     <text x="205" y="426">Accept</text>
     <text x="360" y="85">Natural / idle end</text><text x="360" y="558">End call</text>
   </g>

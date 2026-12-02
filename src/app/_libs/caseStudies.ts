@@ -8,6 +8,7 @@ export interface CaseStudyDiagram {
   height: number;
   caption?: string;
   wide?: boolean;
+  loading?: "eager" | "lazy";
 }
 
 export type CaseStudyBlock =
@@ -36,6 +37,7 @@ export type CaseStudyBlock =
 export interface CaseStudy {
   id: number;
   title: string;
+  seoTitle?: string;
   introduction: string;
   description?: string;
   technologies: string[];

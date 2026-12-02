@@ -8,35 +8,33 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import sectionStyles from "@/app/_components/projectSection/projectSection.module.css";
+import ScrollableDiagram from "./ScrollableDiagram";
 import styles from "./caseStudy.module.css";
 
 type PageProps = { params: Promise<{ id: string }> };
 
 function Figure({ block }: { block: Extract<CaseStudyBlock, { src: string }> }) {
   const isWide = block.type === "diagram" && block.wide;
+  const image = (
+    <Image
+      src={block.src}
+      alt={block.alt}
+      width={block.width}
+      height={block.height}
+      loading={block.type === "diagram" ? block.loading : undefined}
+      sizes={
+        isWide
+          ? "900px"
+          : block.type === "image"
+            ? "(max-width: 768px) calc(100vw - 40px), 680px"
+            : "(max-width: 768px) calc(100vw - 40px), 600px"
+      }
+      className={`${styles.image} ${block.type === "diagram" ? styles.diagram : ""} ${isWide ? styles.wideDiagram : ""}`}
+    />
+  );
   return (
     <figure className={`${styles.figure} ${block.type === "image" ? styles.readingFigure : ""}`}>
-      <div
-        className={isWide ? styles.scrollableFigure : undefined}
-        tabIndex={isWide ? 0 : undefined}
-        role={isWide ? "region" : undefined}
-        aria-label={isWide ? "Scrollable diagram" : undefined}
-      >
-        <Image
-          src={block.src}
-          alt={block.alt}
-          width={block.width}
-          height={block.height}
-          sizes={
-            isWide
-              ? "900px"
-              : block.type === "image"
-                ? "(max-width: 768px) calc(100vw - 40px), 680px"
-                : "(max-width: 768px) calc(100vw - 40px), 600px"
-          }
-          className={`${styles.image} ${block.type === "diagram" ? styles.diagram : ""} ${isWide ? styles.wideDiagram : ""}`}
-        />
-      </div>
+      {isWide ? <ScrollableDiagram>{image}</ScrollableDiagram> : image}
       {block.caption && <figcaption>{block.caption}</figcaption>}
     </figure>
   );
@@ -58,16 +56,20 @@ export function generateStaticParams() {
   return caseStudies.map(({ id }) => ({ id: String(id) }));
 }
 
+function resolveCaseStudy(id: string) {
+  if (!/^(0|[1-9]\d*)$/.test(id)) return undefined;
+  const numericId = Number(id);
+  return Number.isSafeInteger(numericId) ? getCaseStudy(numericId) : undefined;
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
-  const caseStudy = /^(0|[1-9]\d*)$/.test(id) && Number.isSafeInteger(Number(id))
-    ? getCaseStudy(Number(id))
-    : undefined;
+  const caseStudy = resolveCaseStudy(id);
 
   if (!caseStudy) return {};
 
   return {
-    title: `${caseStudy.title} | Alexandre Vanhoutte`,
+    title: `${caseStudy.seoTitle ?? caseStudy.title} | Alexandre Vanhoutte`,
     description: caseStudy.description ?? caseStudy.introduction,
     ...(caseStudy.noIndex && { robots: { index: false, follow: false } }),
   };
@@ -75,9 +77,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function CaseStudyPage({ params }: PageProps) {
   const { id } = await params;
-  const caseStudy = /^(0|[1-9]\d*)$/.test(id) && Number.isSafeInteger(Number(id))
-    ? getCaseStudy(Number(id))
-    : undefined;
+  const caseStudy = resolveCaseStudy(id);
 
   if (!caseStudy) notFound();
 
@@ -90,7 +90,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <nav className={styles.navigation} aria-label="Case study navigation">
           <Link href="/projects" className={`${sectionStyles.sectionLink} ${styles.backLink}`}>
             <ArrowLeft aria-hidden="true" size={16} strokeWidth={1.75} />
-            Back to projects
+            All projects
           </Link>
           {githubUrl && (
             <ActionLink href={githubUrl} external className={styles.githubLink}>

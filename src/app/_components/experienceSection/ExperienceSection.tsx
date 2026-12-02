@@ -23,7 +23,7 @@ const experiences: Experience[] = [
     id: "glassdome",
     company: "Glassdome",
     title: "Backend Engineer",
-    period: "Oct 2024 — Oct 2026",
+    period: "Oct 2024 - Oct 2026",
     location: "Seoul",
     summary:
       "Developed backend services for carbon accounting and industrial performance products.",
@@ -36,11 +36,11 @@ const experiences: Experience[] = [
       },
       {
         text: "Contributed to a ClickHouse-to-TimescaleDB migration that reduced database costs.",
-        outcome: "−$2,000/month (approx.)",
+        outcome: "-$2,000/month (approx.)",
       },
       {
         text: "Optimized annual report queries.",
-        outcome: ">30s → ~5s",
+        outcome: "From >30s to ~5s",
       },
       {
         text: "Developed ERP/MES integrations to support reliable data exchange between external systems and internal backend services.",
@@ -72,7 +72,7 @@ const experiences: Experience[] = [
     id: "qwerky",
     company: "Qwerky",
     title: "Lead Backend Engineer",
-    period: "Nov 2021 — Oct 2024",
+    period: "Nov 2021 - Oct 2024",
     location: "Seoul",
     summary: "Led backend architecture and API design for web and mobile applications.",
     contributions: [
@@ -84,7 +84,7 @@ const experiences: Experience[] = [
       },
       {
         text: "Managed AWS production deployments and introduced regression tests and deployment checks.",
-        outcome: "−40% deployment-related incidents",
+        outcome: "-40% deployment-related incidents",
       },
       {
         text: "Implemented Elasticsearch indexing and search features.",
@@ -110,7 +110,7 @@ const experiences: Experience[] = [
     id: "mobile-os",
     company: "Mobile OS",
     title: "Software Engineer",
-    period: "Oct 2019 — Nov 2021",
+    period: "Oct 2019 - Nov 2021",
     location: "Seoul",
     summary:
       "Worked on APIs, Korean NLP, and reusable backend systems for data-processing services.",
@@ -135,7 +135,7 @@ const experiences: Experience[] = [
     id: "capgemini",
     company: "Capgemini",
     title: "DevOps Engineer Intern",
-    period: "Mar 2018 — Sep 2018",
+    period: "Mar 2018 - Sep 2018",
     location: "Lille",
     summary: "Worked on internal service operations and tooling.",
     contributions: [
@@ -154,7 +154,7 @@ const experiences: Experience[] = [
     id: "vekia",
     company: "Vekia",
     title: "Backend Developer Intern",
-    period: "Apr–Jul 2016 · Sep 2017–Feb 2018",
+    period: "Apr-Jul 2016 · Sep 2017-Feb 2018",
     location: "Lille",
     summary: "Worked on inventory tooling and stock-allocation interfaces.",
     contributions: [
