@@ -39,8 +39,8 @@ const experiences: Experience[] = [
         outcome: "-$2,000/month (approx.)",
       },
       {
-        text: "Optimized annual report queries.",
-        outcome: "From >30s to ~5s",
+        text: "Optimized TimescaleDB queries for reports covering a full year of factory data.",
+        outcome: "From 30s+ to ~5s",
       },
       {
         text: "Developed ERP/MES integrations to support reliable data exchange between external systems and internal backend services.",
@@ -74,17 +74,17 @@ const experiences: Experience[] = [
     title: "Lead Backend Engineer",
     period: "Nov 2021 - Oct 2024",
     location: "Seoul",
-    summary: "Led backend architecture and API design for web and mobile applications.",
+    summary: "Led the backend team for web and mobile applications.",
     contributions: [
       {
         text: "Led backend architecture and API design for NestJS services supporting web and mobile applications.",
       },
       {
-        text: "Drove technical decisions and performed code reviews across the backend team.",
-      },
-      {
         text: "Managed AWS production deployments and introduced regression tests and deployment checks.",
         outcome: "-40% deployment-related incidents",
+      },
+      {
+        text: "Drove technical decisions and performed code reviews across the backend team.",
       },
       {
         text: "Implemented Elasticsearch indexing and search features.",
