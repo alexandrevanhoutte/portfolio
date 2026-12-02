@@ -3,12 +3,14 @@
 import ActionLink from "@/app/_components/actionLink/ActionLink";
 import {
   contactLimits,
+  contactLabels,
   validateContact,
   validateContactField,
   type ContactData,
   type ContactErrors,
   type ContactField,
 } from "@/app/_libs/contactValidation";
+import { contactErrorMessage } from "@/app/_libs/contactResponse";
 import { githubUrl, linkedinUrl } from "@/app/_libs/socialLinks";
 import { ArrowRight, Check, Copy } from "lucide-react";
 import { SubmitEvent, useEffect, useRef, useState } from "react";
@@ -31,12 +33,6 @@ const initialFormData: FormInputData = {
 };
 
 const contactEmail = "alexandre.vanhoutte@gmail.com";
-
-const fieldLabels: Record<FormField, string> = {
-  name: "Name",
-  email: "Email address",
-  message: "Message",
-};
 
 export default function ContactSection() {
   const [isLoading, setIsLoading] = useState(false);
@@ -101,7 +97,8 @@ export default function ContactSection() {
   const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const nextErrors = validateContact(formData);
+    const result = validateContact(formData);
+    const nextErrors = result.success ? {} : result.errors;
     setErrors(nextErrors);
     setTouched({ name: true, email: true, message: true });
     setFeedback(null);
@@ -110,17 +107,17 @@ export default function ContactSection() {
       (field) => nextErrors[field],
     );
 
-    if (firstInvalidField) {
-      fieldRefs.current[firstInvalidField]?.focus();
+    if (!result.success) {
+      if (firstInvalidField) fieldRefs.current[firstInvalidField]?.focus();
       return;
     }
 
     setIsLoading(true);
 
     const body = new FormData();
-    body.append("name", formData.name.trim());
-    body.append("email", formData.email.trim());
-    body.append("message", formData.message.trim());
+    body.append("name", result.data.name);
+    body.append("email", result.data.email);
+    body.append("message", result.data.message);
 
     try {
       const response = await fetch("/api/contact", {
@@ -128,14 +125,10 @@ export default function ContactSection() {
         body,
       });
 
-      const data = (await response.json()) as { message?: string };
-
       if (!response.ok) {
         setFeedback({
           tone: "error",
-          message:
-            data.message ??
-            "The message could not be sent. Please try again or contact me by email.",
+          message: await contactErrorMessage(response),
         });
         return;
       }
@@ -307,7 +300,7 @@ export default function ContactSection() {
                   }`}
                   key={field}
                 >
-                  <label htmlFor={inputId}>{fieldLabels[field]}</label>
+                  <label htmlFor={inputId}>{contactLabels[field]}</label>
                   {field === "message" ? (
 <textarea
                         ref={(element) => {

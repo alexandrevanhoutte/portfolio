@@ -14,7 +14,7 @@ Guidance for coding agents working in this repository.
 ## Source Layout
 
 - App root: `src/app`.
-- Route handlers: `src/app/api/**/route.tsx`.
+- Route handlers: `src/app/api/**/route.ts`.
 - Dynamic routes: `src/app/projects/[id]/page.tsx`.
 - Shared UI components: `src/app/_components/**`.
 - Utility/data modules: `src/app/_libs/**`.
