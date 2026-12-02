@@ -8,22 +8,14 @@ export type ContactField = keyof ContactData;
 export type ContactErrors = Partial<Record<ContactField, string>>;
 
 export const contactFields: ContactField[] = ["name", "email", "message"];
-export const contactLimits: Record<ContactField, number> = {
-  name: 100,
-  email: 254,
-  message: 5000,
-};
-
-export const contactLabels: Record<ContactField, string> = {
-  name: "Name",
-  email: "Email address",
-  message: "Message",
-};
-
-const requiredMessages: Record<ContactField, string> = {
-  name: "Please enter your name.",
-  email: "Enter your email address.",
-  message: "Please enter a message.",
+export const contactFieldSettings: Record<ContactField, {
+  label: string;
+  limit: number;
+  required: string;
+}> = {
+  name: { label: "Name", limit: 100, required: "Please enter your name." },
+  email: { label: "Email address", limit: 254, required: "Enter your email address." },
+  message: { label: "Message", limit: 5000, required: "Please enter a message." },
 };
 
 const localPartPattern = /^[a-zA-Z0-9!#$%&'*+/=?^_`{|}~.-]+$/;
@@ -42,7 +34,9 @@ function isValidEmail(value: string): boolean {
   }
 
   const labels = domain.split(".");
-  return labels.length >= 2 && labels.every((label) => domainLabelPattern.test(label));
+  return labels.length >= 2 && labels.every((label) =>
+    label.length <= 63 && domainLabelPattern.test(label),
+  );
 }
 
 export function validateContactField(
@@ -50,11 +44,11 @@ export function validateContactField(
   value: unknown,
 ): string | undefined {
   if (typeof value !== "string" || !value.trim()) {
-    return requiredMessages[field];
+    return contactFieldSettings[field].required;
   }
 
-  if (value.length > contactLimits[field]) {
-    return `${contactLabels[field]} must be ${contactLimits[field]} characters or fewer.`;
+  if (value.length > contactFieldSettings[field].limit) {
+    return `${contactFieldSettings[field].label} must be ${contactFieldSettings[field].limit} characters or fewer.`;
   }
 
   if (field === "email" && !isValidEmail(value)) {
@@ -70,5 +64,4 @@ export function validateContact(data: ContactData): ContactErrors {
     if (error) errors[field] = error;
     return errors;
   }, {});
-
 }

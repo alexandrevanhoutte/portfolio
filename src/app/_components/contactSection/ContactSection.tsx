@@ -2,8 +2,7 @@
 
 import ActionLink from "@/app/_components/actionLink/ActionLink";
 import {
-  contactLimits,
-  contactLabels,
+  contactFieldSettings,
   validateContact,
   validateContactField,
   type ContactData,
@@ -15,17 +14,12 @@ import { ArrowRight, Check, Copy } from "lucide-react";
 import { SubmitEvent, useEffect, useRef, useState } from "react";
 import styles from "./contactSection.module.css";
 
-type FormInputData = ContactData;
-type FormField = ContactField;
-
 type FormFeedback = {
   tone: "success" | "error";
   message: string;
 };
 
-type FormErrors = ContactErrors;
-
-const initialFormData: FormInputData = {
+const initialFormData: ContactData = {
   name: "",
   email: "",
   message: "",
@@ -35,16 +29,16 @@ const contactEmail = "alexandre.vanhoutte@gmail.com";
 
 export default function ContactSection() {
   const [isLoading, setIsLoading] = useState(false);
-  const [formData, setFormData] = useState<FormInputData>(initialFormData);
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [touched, setTouched] = useState<Partial<Record<FormField, boolean>>>({});
+  const [formData, setFormData] = useState<ContactData>(initialFormData);
+  const [errors, setErrors] = useState<ContactErrors>({});
+  const [touched, setTouched] = useState<Partial<Record<ContactField, boolean>>>({});
   const [feedback, setFeedback] = useState<FormFeedback | null>(null);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">(
     "idle",
   );
   const copyTimeout = useRef<number | null>(null);
   const fieldRefs = useRef<
-    Record<FormField, HTMLInputElement | HTMLTextAreaElement | null>
+    Record<ContactField, HTMLInputElement | HTMLTextAreaElement | null>
   >({
     name: null,
     email: null,
@@ -63,7 +57,7 @@ export default function ContactSection() {
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = event.target as {
-      name: FormField;
+      name: ContactField;
       value: string;
     };
 
@@ -82,7 +76,7 @@ export default function ContactSection() {
   const handleBlur = (
     event: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
-    const field = event.target.name as FormField;
+    const field = event.target.name as ContactField;
     const value = event.target.value;
 
     setTouched((currentTouched) => ({ ...currentTouched, [field]: true }));
@@ -101,7 +95,7 @@ export default function ContactSection() {
     setTouched({ name: true, email: true, message: true });
     setFeedback(null);
 
-    const firstInvalidField = (Object.keys(formData) as FormField[]).find(
+    const firstInvalidField = (Object.keys(formData) as ContactField[]).find(
       (field) => nextErrors[field],
     );
 
@@ -164,7 +158,7 @@ export default function ContactSection() {
     }
   };
 
-  const getFieldError = (field: FormField) =>
+  const getFieldError = (field: ContactField) =>
     touched[field] ? errors[field] : undefined;
 
   const handleCopyEmail = async () => {
@@ -301,7 +295,7 @@ export default function ContactSection() {
             noValidate
             aria-busy={isLoading}
           >
-            {(["name", "email", "message"] as FormField[]).map((field) => {
+            {(["name", "email", "message"] as ContactField[]).map((field) => {
               const error = getFieldError(field);
               const inputId = `form-${field}`;
               const errorId = `${inputId}-error`;
@@ -313,7 +307,7 @@ export default function ContactSection() {
                   }`}
                   key={field}
                 >
-                  <label htmlFor={inputId}>{contactLabels[field]}</label>
+                  <label htmlFor={inputId}>{contactFieldSettings[field].label}</label>
                   {field === "message" ? (
 <textarea
                         ref={(element) => {
@@ -324,7 +318,7 @@ export default function ContactSection() {
                         className={`${styles.input} ${styles.inputArea}`}
                         placeholder="Tell me briefly about the role, project, or question."
                         value={formData[field]}
-                        maxLength={contactLimits[field]}
+                        maxLength={contactFieldSettings[field].limit}
                         onChange={handleInputChange}
                         onBlur={handleBlur}
                         aria-invalid={Boolean(error)}
@@ -345,7 +339,7 @@ export default function ContactSection() {
                           field === "name" ? "Your name" : "you@company.com"
                         }
                         value={formData[field]}
-                        maxLength={contactLimits[field]}
+                        maxLength={contactFieldSettings[field].limit}
                         onChange={handleInputChange}
                         onBlur={handleBlur}
                         aria-invalid={Boolean(error)}

@@ -55,8 +55,7 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const params = new URLSearchParams(body);
-  const allowedFields = new Set<string>(contactFields);
-  if ([...params.keys()].some((key) => !allowedFields.has(key)) ||
+  if (params.size !== contactFields.length ||
       contactFields.some((field) => params.getAll(field).length !== 1)) {
     return reject(requestId, "Please check your contact details.", 400, "invalid_fields");
   }
