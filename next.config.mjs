@@ -5,7 +5,7 @@ const rootDirectory = dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  pageExtensions: ["mdx", "md", "jsx", "js", "tsx"],
+  pageExtensions: ["mdx", "md", "jsx", "js", "tsx", "ts"],
   agentRules: false,
   turbopack: {
     root: rootDirectory,

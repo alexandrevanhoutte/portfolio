@@ -4,7 +4,7 @@ Guidance for coding agents working in this repository.
 
 ## Project Snapshot
 
-- Stack: Next.js 14 App Router + React 18 + TypeScript.
+- Stack: Next.js 16 App Router + React 19 + TypeScript 6; Node.js 24.
 - Package manager: npm (package-lock.json is present).
 - Linting: ESLint via `next/core-web-vitals`.
 - Formatting: Prettier is used in editor settings (`.vscode/settings.json`).
@@ -14,7 +14,7 @@ Guidance for coding agents working in this repository.
 ## Source Layout
 
 - App root: `src/app`.
-- Route handlers: `src/app/api/**/route.tsx`.
+- Route handlers: `src/app/api/**/route.ts`.
 - Dynamic routes: `src/app/projects/[id]/page.tsx`.
 - Shared UI components: `src/app/_components/**`.
 - Utility/data modules: `src/app/_libs/**`.
@@ -38,7 +38,9 @@ npm run dev
 ```bash
 npm run dev      # start local dev server
 npm run lint     # run ESLint (next/core-web-vitals)
-npm run build    # production build (includes type checks)
+npm test         # Node.js built-in test runner
+npx tsc --noEmit # TypeScript checks
+npm run build    # production build
 npm run start    # run built app
 ```
 
@@ -50,16 +52,11 @@ npm run lint && npm run build
 
 ### Tests in this repository
 
-- There is currently no test runner configured in `package.json`.
-- There are currently no `*.test.*` / `*.spec.*` files.
-- Do not invent a test command in PR notes; state explicitly that tests are not configured.
+- Tests use Node.js's built-in test runner: `npm test`.
 
-### Running a single test (when a runner gets added)
+### Running a single test file
 
-- Jest example: `npx jest path/to/file.test.ts -t "test name"`
-- Vitest example: `npx vitest run path/to/file.test.ts -t "test name"`
-- Playwright example: `npx playwright test tests/file.spec.ts --grep "test name"`
-- Until one of these is added to this repo, treat single-test execution as N/A.
+- `node --test tests/contact.test.mjs`
 
 ## TypeScript Rules
 
