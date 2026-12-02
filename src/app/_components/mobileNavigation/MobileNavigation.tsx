@@ -2,13 +2,14 @@
 
 import ActionLink from "@/app/_components/actionLink/ActionLink";
 import { navigateToSection, navigationItems } from "@/app/_libs/navigation";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import styles from "./mobileNavigation.module.css";
 
-const sectionHashes = new Set(navigationItems.map((item) => item.href));
-
 export default function MobileNavigation() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -33,25 +34,6 @@ export default function MobileNavigation() {
   const closeMenu = useCallback(({ restoreFocus = true } = {}) => {
     restoreFocusRef.current = restoreFocus;
     setMenuOpen(false);
-  }, []);
-
-  useLayoutEffect(() => {
-    if (!sectionHashes.has(window.location.hash)) {
-      return;
-    }
-
-    const cleanUrl = `${window.location.pathname}${window.location.search}`;
-    window.history.replaceState(null, "", cleanUrl);
-    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-  }, []);
-
-  useEffect(() => {
-    const previousScrollRestoration = window.history.scrollRestoration;
-    window.history.scrollRestoration = "manual";
-
-    return () => {
-      window.history.scrollRestoration = previousScrollRestoration;
-    };
   }, []);
 
   useEffect(() => {
@@ -138,8 +120,10 @@ export default function MobileNavigation() {
     event: React.MouseEvent<HTMLAnchorElement>,
     href: string,
   ) => {
-    event.preventDefault();
-    pendingNavigationRef.current = href;
+    if (pathname === "/") {
+      event.preventDefault();
+      pendingNavigationRef.current = href;
+    }
     closeMenu({ restoreFocus: false });
   };
 
@@ -179,9 +163,9 @@ export default function MobileNavigation() {
           isScrolled ? styles.mobileHeaderScrolled : ""
         }`}
       >
-        <a href="#top" className={styles.mobileBrand}>
+        <Link href={pathname === "/" ? "#top" : "/#top"} className={styles.mobileBrand}>
           AV<span className={styles.brandDot}>.</span>
-        </a>
+        </Link>
         <button
           ref={menuButtonRef}
           type="button"
@@ -206,9 +190,9 @@ export default function MobileNavigation() {
         >
           <div className={styles.mobileMenuList}>
             {navigationItems.map((item, index) => (
-              <a
+              <Link
                 key={item.href}
-                href={item.href}
+                href={pathname === "/" ? item.href : `/${item.href}`}
                 className={styles.mobileMenuLink}
                 onClick={(event) =>
                   handleMobileNavigation(event, item.href)
@@ -221,7 +205,7 @@ export default function MobileNavigation() {
                     {item.description}
                   </span>
                 </span>
-              </a>
+              </Link>
             ))}
           </div>
           <footer className={styles.mobileMenuFooter}>
