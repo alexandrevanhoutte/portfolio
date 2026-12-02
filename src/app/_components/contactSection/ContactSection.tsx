@@ -1,25 +1,28 @@
 "use client";
 
 import ActionLink from "@/app/_components/actionLink/ActionLink";
+import {
+  contactLimits,
+  validateContact,
+  validateContactField,
+  type ContactData,
+  type ContactErrors,
+  type ContactField,
+} from "@/app/_libs/contactValidation";
 import { githubUrl, linkedinUrl } from "@/app/_libs/socialLinks";
 import { ArrowRight, Check, Copy } from "lucide-react";
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { SubmitEvent, useEffect, useRef, useState } from "react";
 import styles from "./contactSection.module.css";
 
-interface FormInputData {
-  name: string;
-  email: string;
-  message: string;
-}
-
-type FormField = keyof FormInputData;
+type FormInputData = ContactData;
+type FormField = ContactField;
 
 type FormFeedback = {
   tone: "success" | "error";
   message: string;
 };
 
-type FormErrors = Partial<Record<FormField, string>>;
+type FormErrors = ContactErrors;
 
 const initialFormData: FormInputData = {
   name: "",
@@ -34,38 +37,6 @@ const fieldLabels: Record<FormField, string> = {
   email: "Email address",
   message: "Message",
 };
-
-function validateField(field: FormField, value: string): string | undefined {
-  if (!value.trim()) {
-    return field === "name"
-      ? "Please enter your name."
-      : field === "email"
-        ? "Enter your email address."
-        : "Please enter a message.";
-  }
-
-  if (
-    field === "email" &&
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
-  ) {
-    return "Enter a valid email address.";
-  }
-
-  return undefined;
-}
-
-function validateForm(data: FormInputData): FormErrors {
-  return (Object.keys(data) as FormField[]).reduce<FormErrors>(
-    (errors, field) => {
-      const error = validateField(field, data[field]);
-      if (error) {
-        errors[field] = error;
-      }
-      return errors;
-    },
-    {},
-  );
-}
 
 export default function ContactSection() {
   const [isLoading, setIsLoading] = useState(false);
@@ -105,7 +76,7 @@ export default function ContactSection() {
     setFeedback(null);
 
     if (touched[name]) {
-      const error = validateField(name, value);
+      const error = validateContactField(name, value);
       setErrors((currentErrors) => ({
         ...currentErrors,
         ...(error ? { [name]: error } : { [name]: undefined }),
@@ -120,17 +91,17 @@ export default function ContactSection() {
     const value = event.target.value;
 
     setTouched((currentTouched) => ({ ...currentTouched, [field]: true }));
-    const error = validateField(field, value);
+    const error = validateContactField(field, value);
     setErrors((currentErrors) => ({
       ...currentErrors,
       ...(error ? { [field]: error } : { [field]: undefined }),
     }));
   };
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const nextErrors = validateForm(formData);
+    const nextErrors = validateContact(formData);
     setErrors(nextErrors);
     setTouched({ name: true, email: true, message: true });
     setFeedback(null);
@@ -347,6 +318,7 @@ export default function ContactSection() {
                         className={`${styles.input} ${styles.inputArea}`}
                         placeholder="Tell me briefly about the role, project, or question."
                         value={formData[field]}
+                        maxLength={contactLimits[field]}
                         onChange={handleInputChange}
                         onBlur={handleBlur}
                         aria-invalid={Boolean(error)}
@@ -367,6 +339,7 @@ export default function ContactSection() {
                           field === "name" ? "Your name" : "you@company.com"
                         }
                         value={formData[field]}
+                        maxLength={contactLimits[field]}
                         onChange={handleInputChange}
                         onBlur={handleBlur}
                         aria-invalid={Boolean(error)}
