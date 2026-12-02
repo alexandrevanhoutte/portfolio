@@ -1,0 +1,145 @@
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem 2rem;
+}
+
+.projectCard {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.imageFrame {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  border: 1px solid var(--color-divider);
+  border-radius: 0.5rem;
+  background-color: var(--color-surface-alt);
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+}
+
+.cardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: 1.125rem;
+}
+
+.projectName {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: clamp(1.5rem, 2.2vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.description {
+  margin: 0.75rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.technologies li:not(:last-child)::after {
+  content: "·";
+  margin-left: 0.5rem;
+  color: var(--color-accent);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.links a {
+  color: var(--color-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.links a:hover {
+  color: var(--color-accent-hover);
+}
+
+.links a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+@media screen and (min-width: 768px) {
+  @supports (grid-template-rows: subgrid) {
+    .projectsGrid {
+      row-gap: 0;
+    }
+
+    .projectCard {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+      padding-bottom: 3rem;
+    }
+
+    .imageFrame {
+      grid-row: 1;
+    }
+
+    .cardBody {
+      display: grid;
+      grid-row: 2 / span 4;
+      grid-template-rows: subgrid;
+    }
+
+    .projectName {
+      grid-row: 1;
+    }
+
+    .description {
+      grid-row: 2;
+    }
+
+    .technologies {
+      grid-row: 3;
+      align-content: start;
+    }
+
+    .links {
+      grid-row: 4;
+    }
+
+    .projectCard:nth-last-child(-n + 2):nth-child(odd),
+    .projectCard:last-child {
+      padding-bottom: 0;
+    }
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .projectsGrid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}

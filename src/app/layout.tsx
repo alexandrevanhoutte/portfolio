@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
+import DesktopNavigation from "@/app/_components/desktopNavigation/DesktopNavigation";
+import MobileNavigation from "@/app/_components/mobileNavigation/MobileNavigation";
+import FooterSection from "@/app/_components/footerSection/FooterSection";
+import "./globals.css";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Alexandre Vanhoutte - Senior Backend Engineer - Portfolio",
@@ -22,7 +27,18 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={manrope.className}>
-        {children}
+        <a href="#main-content" className={styles.skipLink}>Skip to main content</a>
+        <DesktopNavigation />
+        <MobileNavigation />
+        <div className={styles.page}>
+          <div className={styles.pageContent}>
+            <main id="main-content" tabIndex={-1}>
+              <div id="top" />
+              {children}
+            </main>
+            <FooterSection />
+          </div>
+        </div>
       </body>
     </html>
   );

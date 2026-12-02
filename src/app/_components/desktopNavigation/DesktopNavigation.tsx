@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import {
   navigateToSection,
@@ -10,6 +12,7 @@ import styles from "./desktopNavigation.module.css";
 
 export default function DesktopNavigation() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const updateScrolledState = () => {
@@ -34,30 +37,34 @@ export default function DesktopNavigation() {
       }`}
     >
       <nav className={styles.navigation} aria-label="Primary navigation">
-        <a
-          href="#top"
+        <Link
+          href={pathname === "/" ? "#top" : "/#top"}
           className={styles.brand}
           onClick={(event) => {
-            event.preventDefault();
-            navigateToSection("#top");
+            if (pathname === "/" && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+              event.preventDefault();
+              navigateToSection("#top");
+            }
           }}
         >
           AV<span className={styles.brandDot}>.</span>
-        </a>
+        </Link>
 
         <ul className={styles.navigationList}>
           {navigationItems.map((item) => (
             <li key={item.href}>
-              <a
-                href={item.href}
+              <Link
+                href={pathname === "/" ? item.href : `/${item.href}`}
                 className={styles.navigationLink}
                 onClick={(event) => {
-                  event.preventDefault();
-                  navigateToSection(item.href);
+                  if (pathname === "/" && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                    event.preventDefault();
+                    navigateToSection(item.href);
+                  }
                 }}
               >
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
           <li>

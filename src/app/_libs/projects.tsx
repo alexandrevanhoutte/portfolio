@@ -33,6 +33,7 @@ export const projects: Project[] = [
       description:
         "A collaboration platform for construction teams, focused on communication and approval workflows.",
       pictureUrl: "/project-picture/construckit.png",
+      picturePosition: "center top",
       technologies: [
         "NestJS",
         "PostgreSQL",
@@ -61,6 +62,7 @@ export const projects: Project[] = [
       description:
         "A tool for running building-feasibility calculations from 3D models without writing code.",
       pictureUrl: "/project-picture/deepform.png",
+      picturePosition: "center top",
       technologies: [
         "NestJS",
         "PostgreSQL",
