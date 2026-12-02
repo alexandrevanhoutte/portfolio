@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#283746"/>
+  <g fill="#1e2835" stroke="#9eaab8" stroke-width="2">
+    <rect x="170" y="35" width="260" height="78" rx="4"/>
+    <rect x="125" y="210" width="350" height="100" rx="4"/>
+    <rect x="15" y="465" width="175" height="90" rx="4"/>
+    <rect x="212" y="465" width="176" height="90" rx="4"/>
+    <rect x="410" y="465" width="175" height="90" rx="4" stroke-dasharray="7 6"/>
+  </g>
+  <g fill="none" stroke="#c8b49a" stroke-width="3">
+    <path d="M300 113v97M250 310 102 465M300 310v155"/>
+    <path d="M350 310 498 465" stroke-dasharray="8 7"/>
+  </g>
+  <g fill="#f3efe8" font-family="sans-serif" text-anchor="middle">
+    <text x="300" y="83" font-size="24">Go backend</text>
+    <text x="300" y="252" font-size="22">VoiceProvider /</text><text x="300" y="283" font-size="22">VoiceSession</text>
+    <text x="102" y="503" font-size="20">Gemini</text><text x="102" y="531" font-size="20">adapter</text>
+    <text x="300" y="503" font-size="20">Scripted</text><text x="300" y="531" font-size="20">provider</text>
+    <text x="498" y="503" font-size="20">Future</text><text x="498" y="531" font-size="20">provider</text>
+  </g>
+</svg>

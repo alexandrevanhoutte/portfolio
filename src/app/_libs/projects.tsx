@@ -1,3 +1,5 @@
+import { callioProject } from "@/app/_libs/callio";
+
 export interface Project {
   id: number;
   name: string;
@@ -5,7 +7,6 @@ export interface Project {
   status?: string;
   githubUrl?: string;
   websiteUrl?: string;
-  caseStudyHref?: string;
   description: string;
   pictureUrl?: string;
   picturePosition?: string;
@@ -13,6 +14,7 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+    callioProject,
     {
       id: 8,
       name: "SaveEat",
