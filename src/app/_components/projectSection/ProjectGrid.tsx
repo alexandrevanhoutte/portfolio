@@ -1,9 +1,16 @@
 import ActionLink from "@/app/_components/actionLink/ActionLink";
 import type { Project } from "@/app/_libs/projects";
 import Image from "next/image";
-import styles from "./projectSection.module.css";
+import styles from "./projectGrid.module.css";
 
-export default function ProjectGrid({ items }: { items: Project[] }) {
+export default function ProjectGrid({
+  items,
+  headingLevel = "h3",
+}: {
+  items: Project[];
+  headingLevel?: "h2" | "h3";
+}) {
+  const Heading = headingLevel;
   return (
     <div className={styles.projectsGrid}>
       {items.map((project) => (
@@ -21,7 +28,7 @@ export default function ProjectGrid({ items }: { items: Project[] }) {
             </div>
           )}
           <div className={styles.cardBody}>
-            <h3 className={styles.projectName}>{project.name}</h3>
+            <Heading className={styles.projectName}>{project.name}</Heading>
             <p className={styles.description}>{project.description}</p>
             {project.technologies.length > 0 && (
               <ul

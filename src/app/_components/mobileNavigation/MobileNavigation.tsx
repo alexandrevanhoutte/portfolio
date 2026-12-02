@@ -120,6 +120,9 @@ export default function MobileNavigation() {
     event: React.MouseEvent<HTMLAnchorElement>,
     href: string,
   ) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
     if (pathname === "/") {
       event.preventDefault();
       pendingNavigationRef.current = href;

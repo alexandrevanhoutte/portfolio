@@ -41,7 +41,7 @@ export default function DesktopNavigation() {
           href={pathname === "/" ? "#top" : "/#top"}
           className={styles.brand}
           onClick={(event) => {
-            if (pathname === "/") {
+            if (pathname === "/" && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
               event.preventDefault();
               navigateToSection("#top");
             }
@@ -57,7 +57,7 @@ export default function DesktopNavigation() {
                 href={pathname === "/" ? item.href : `/${item.href}`}
                 className={styles.navigationLink}
                 onClick={(event) => {
-                  if (pathname === "/") {
+                  if (pathname === "/" && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
                     event.preventDefault();
                     navigateToSection(item.href);
                   }
