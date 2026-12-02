@@ -1,9 +1,8 @@
 import { afterEach, test, mock } from "node:test";
 import assert from "node:assert/strict";
 import nodemailer from "nodemailer";
-import { POST } from "../src/app/api/contact/contactHandler.ts";
+import { POST } from "../src/app/api/contact/route.ts";
 import { validateContact, validateContactField } from "../src/app/_libs/contactValidation.ts";
-import { contactErrorMessage } from "../src/app/_libs/contactResponse.ts";
 
 const variables = [
   "NODEMAIL_EMAIL_USERNAME",
@@ -19,7 +18,7 @@ function configure() {
 }
 
 function form(values = {}) {
-  const data = new FormData();
+  const data = new URLSearchParams();
   for (const [key, value] of Object.entries({
     name: "Alice",
     email: "alice@example.com",
@@ -57,17 +56,22 @@ test("shared validation enforces required fields, types, format and limits", () 
   }
   assert.equal(validateContactField("name", "a".repeat(100)), undefined);
   assert.equal(validateContactField("message", "😀".repeat(2500)), undefined);
-  assert.equal(validateContactField("email", `${"a".repeat(248)}@a.com`), undefined);
+  assert.equal(validateContactField("email", `${"a".repeat(64)}@a.com`), undefined);
+  assert.ok(validateContactField("email", `${"a".repeat(65)}@a.com`));
+  const longEmail = `${"a".repeat(64)}@${"b".repeat(63)}.${"c".repeat(63)}.${"d".repeat(61)}`;
+  assert.equal(longEmail.length, 254);
+  assert.equal(validateContactField("email", longEmail), undefined);
+  assert.ok(validateContactField("email", `${longEmail}e`));
   assert.ok(validateContactField("email", "alice@example.com\r\nBcc: x@y.com"));
   assert.ok(validateContactField("email", "invalid"));
   assert.ok(validateContactField("email", "alice@-example.com"));
   assert.ok(validateContactField("email", "alice..smith@example.com"));
 });
 
-test("validation normalizes contact values and preserves email rules", () => {
+test("validation preserves email rules", () => {
   assert.deepEqual(validateContact({
     name: " Alice ", email: " alice@example.com ", message: " Hello ",
-  }), { success: true, data: { name: "Alice", email: "alice@example.com", message: "Hello" } });
+  }), {});
   for (const email of [
     ".a@example.com", "a.@example.com", "a..b@example.com",
     "a@-example.com", "a@example-.com", "a@example..com",
@@ -76,14 +80,7 @@ test("validation normalizes contact values and preserves email rules", () => {
   for (const email of ["a+b@example.com", "a.b@sub.example.com", "a@b.c"]) {
     assert.equal(validateContactField("email", email), undefined, email);
   }
-  assert.equal(validateContact({ name: null, email: "a@b.c", message: "x" }).success, false);
-});
-
-test("frontend handles WAF and non-JSON error responses", async () => {
-  assert.match(await contactErrorMessage(new Response("<html>blocked</html>", { status: 429 })), /Too many requests/);
-  assert.match(await contactErrorMessage(new Response("blocked", { status: 502 })), /could not be sent/);
-  assert.equal(await contactErrorMessage(Response.json({ message: "Please retry." }, { status: 400 })), "Please retry.");
-  assert.match(await contactErrorMessage(Response.json({ message: 123 }, { status: 400 })), /could not be sent/);
+  assert.ok(validateContactField("name", null));
 });
 
 test("valid request sends plain text with server-controlled addresses", async () => {
@@ -110,13 +107,27 @@ test("valid request sends plain text with server-controlled addresses", async ()
   assert.equal(response.headers.get("access-control-allow-origin"), null);
 });
 
-test("rejects invalid, missing, duplicate, file and unexpected fields", async () => {
+test("URL-encoded submissions preserve special characters", async () => {
+  configure();
+  let mail;
+  mock.method(nodemailer, "createTransport", () => ({
+    sendMail: async (options) => { mail = options; },
+  }));
+  const response = await POST(request(form({
+    name: " A & B ", email: "alice+tag@example.com", message: " 100% + 안녕 ",
+  })));
+  assert.equal(response.status, 200);
+  assert.equal(mail.replyTo, "alice+tag@example.com");
+  assert.match(mail.text, /Name: A & B/);
+  assert.match(mail.text, /Message:\n100% \+ 안녕/);
+});
+
+test("rejects invalid, missing, duplicate and unexpected fields", async () => {
   const cases = [
     form({ email: "bad" }),
     form({ name: "x".repeat(101) }),
     form({ email: "a".repeat(255) }),
     form({ message: "x".repeat(5001) }),
-    form({ name: new Blob(["file"]), }),
     form({ extra: "unexpected" }),
   ];
   const missing = form();
@@ -126,15 +137,38 @@ test("rejects invalid, missing, duplicate, file and unexpected fields", async ()
   duplicate.append("email", "other@example.com");
   cases.push(duplicate);
   for (const data of cases) assert.equal((await POST(request(data))).status, 400);
+  assert.equal((await POST(request(
+    "name=Alice&email=a%40b.c&%65mail=c%40d.e&message=Hi",
+    { "content-type": "application/x-www-form-urlencoded" },
+  ))).status, 400);
+});
+
+test("enforces the actual streamed byte limit even with a small content-length", async () => {
+  const stream = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new Uint8Array(32768).fill(97));
+      controller.enqueue(new Uint8Array(32769).fill(97));
+      controller.close();
+    },
+  });
+  const response = await POST(new Request("https://portfolio.example/api/contact", {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded", "content-length": "1" },
+    body: stream,
+    duplex: "half",
+  }));
+  assert.equal(response.status, 413);
 });
 
 test("rejects malformed, unsupported, cross-origin and oversized requests", async () => {
   assert.equal((await POST(request("{}", { "content-type": "application/json" }))).status, 415);
-  assert.equal((await POST(request("bad", { "content-type": "multipart/form-data; boundary=abc" }))).status, 400);
+  assert.equal((await POST(request("bad", { "content-type": "multipart/form-data; boundary=abc" }))).status, 415);
+  assert.equal((await POST(request("name=%FF", { "content-type": "application/x-www-form-urlencoded" }))).status, 400);
+  assert.equal((await POST(request("name=%", { "content-type": "application/x-www-form-urlencoded" }))).status, 400);
   assert.equal((await POST(request(form(), { origin: "https://evil.example" }))).status, 403);
   assert.equal((await POST(request(form(), { "sec-fetch-site": "cross-site" }))).status, 403);
-  assert.equal((await POST(request("x".repeat(65537), { "content-type": "multipart/form-data; boundary=abc" }))).status, 413);
-  assert.equal((await POST(request("", { "content-type": "multipart/form-data; boundary=abc", "content-length": "65537" }))).status, 413);
+  assert.equal((await POST(request("x".repeat(65537), { "content-type": "application/x-www-form-urlencoded" }))).status, 413);
+  assert.equal((await POST(request("", { "content-type": "application/x-www-form-urlencoded", "content-length": "65537" }))).status, 413);
 });
 
 test("missing configuration fails safely without contacting SMTP", async () => {

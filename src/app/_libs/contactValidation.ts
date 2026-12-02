@@ -36,7 +36,7 @@ function isValidEmail(value: string): boolean {
   const parts = value.trim().split("@");
   if (parts.length !== 2) return false;
   const [local, domain] = parts;
-  if (!local || !localPartPattern.test(local)) return false;
+  if (!local || local.length > 64 || !localPartPattern.test(local)) return false;
   if (local.startsWith(".") || local.endsWith(".") || local.includes("..")) {
     return false;
   }
@@ -64,30 +64,11 @@ export function validateContactField(
   return undefined;
 }
 
-export function validateContact(data: Record<ContactField, unknown>):
-  | { success: true; data: ContactData }
-  | { success: false; errors: ContactErrors } {
-  const errors = contactFields.reduce<ContactErrors>((errors, field) => {
+export function validateContact(data: ContactData): ContactErrors {
+  return contactFields.reduce<ContactErrors>((errors, field) => {
     const error = validateContactField(field, data[field]);
     if (error) errors[field] = error;
     return errors;
   }, {});
 
-  if (
-    Object.keys(errors).length > 0 ||
-    typeof data.name !== "string" ||
-    typeof data.email !== "string" ||
-    typeof data.message !== "string"
-  ) {
-    return { success: false, errors };
-  }
-
-  return {
-    success: true,
-    data: {
-      name: data.name.trim(),
-      email: data.email.trim(),
-      message: data.message.trim(),
-    },
-  };
 }

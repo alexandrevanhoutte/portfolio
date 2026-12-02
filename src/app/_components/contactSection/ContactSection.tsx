@@ -10,7 +10,6 @@ import {
   type ContactErrors,
   type ContactField,
 } from "@/app/_libs/contactValidation";
-import { contactErrorMessage } from "@/app/_libs/contactResponse";
 import { githubUrl, linkedinUrl } from "@/app/_libs/socialLinks";
 import { ArrowRight, Check, Copy } from "lucide-react";
 import { SubmitEvent, useEffect, useRef, useState } from "react";
@@ -97,8 +96,7 @@ export default function ContactSection() {
   const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const result = validateContact(formData);
-    const nextErrors = result.success ? {} : result.errors;
+    const nextErrors = validateContact(formData);
     setErrors(nextErrors);
     setTouched({ name: true, email: true, message: true });
     setFeedback(null);
@@ -107,17 +105,18 @@ export default function ContactSection() {
       (field) => nextErrors[field],
     );
 
-    if (!result.success) {
-      if (firstInvalidField) fieldRefs.current[firstInvalidField]?.focus();
+    if (firstInvalidField) {
+      fieldRefs.current[firstInvalidField]?.focus();
       return;
     }
 
     setIsLoading(true);
 
-    const body = new FormData();
-    body.append("name", result.data.name);
-    body.append("email", result.data.email);
-    body.append("message", result.data.message);
+    const body = new URLSearchParams({
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      message: formData.message.trim(),
+    });
 
     try {
       const response = await fetch("/api/contact", {
@@ -126,9 +125,23 @@ export default function ContactSection() {
       });
 
       if (!response.ok) {
+        let message = "The message could not be sent. Please try again or contact me by email.";
+        if (response.status === 429) {
+          message = "Too many requests. Please try again later or contact me by email.";
+        } else {
+          try {
+            const data: unknown = await response.json();
+            if (typeof data === "object" && data !== null && "message" in data &&
+                typeof data.message === "string") {
+              message = data.message;
+            }
+          } catch {
+            // The firewall may return a non-JSON response.
+          }
+        }
         setFeedback({
           tone: "error",
-          message: await contactErrorMessage(response),
+          message,
         });
         return;
       }
