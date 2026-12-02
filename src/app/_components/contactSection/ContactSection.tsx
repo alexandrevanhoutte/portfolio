@@ -197,8 +197,7 @@ export default function ContactSection() {
             </h2>
             <div className={styles.copyText}>
               <p>
-                Feel free to reach out about engineering opportunities, projects,
-                or technical discussions.
+                Open to senior backend and platform engineering roles in Seoul.
               </p>
             </div>
 
@@ -206,12 +205,6 @@ export default function ContactSection() {
               <div className={styles.infoRow}>
                 <span className={styles.linkLabel}>Based in</span>
                 <p className={styles.infoValue}>Seoul, South Korea</p>
-              </div>
-              <div className={styles.infoRow}>
-                <span className={styles.linkLabel}>Availability</span>
-                <p className={styles.infoValue}>
-                  Open to senior backend and platform engineering roles
-                </p>
               </div>
               <div className={`${styles.infoRow} ${styles.infoRowWide}`}>
                 <span className={styles.linkLabel}>Work authorization</span>

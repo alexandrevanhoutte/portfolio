@@ -58,7 +58,5 @@ export const engineeringFocus: SkillGroup = {
     "Calculation Workflows",
     "Time-Series Processing",
     "Performance Optimization",
-    "Authentication",
-    "Multi-tenancy",
   ],
 };
