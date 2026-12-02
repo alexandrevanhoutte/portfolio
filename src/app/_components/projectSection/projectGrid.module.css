@@ -113,6 +113,12 @@
       grid-template-rows: subgrid;
     }
 
+    .withoutImage .cardBody {
+      display: flex;
+      grid-row: 1 / span 5;
+      padding-top: 0;
+    }
+
     .projectName {
       grid-row: 1;
     }

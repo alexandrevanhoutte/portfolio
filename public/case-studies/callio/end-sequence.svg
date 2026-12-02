@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640">
+  <rect width="900" height="640" fill="#283746"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#c8b49a"/></marker></defs>
+  <g fill="#1e2835" stroke="#9eaab8" stroke-width="2">
+    <rect x="85" y="30" width="180" height="65" rx="4"/><rect x="360" y="30" width="180" height="65" rx="4"/>
+    <rect x="635" y="30" width="180" height="65" rx="4"/>
+  </g>
+  <g fill="#f3efe8" font-family="sans-serif" font-size="20" text-anchor="middle">
+    <text x="175" y="70">Gemini</text><text x="450" y="70">Go backend</text><text x="725" y="70">Browser</text>
+  </g>
+  <g stroke="#9eaab8" stroke-width="2" stroke-dasharray="7 8">
+    <path d="M175 95v515M450 95v515M725 95v515"/>
+  </g>
+  <g stroke="#c8b49a" stroke-width="2" marker-end="url(#a)">
+    <path d="M175 160h275"/><path d="M450 245h275"/><path d="M725 455H450"/><path d="M450 540h275"/>
+  </g>
+  <rect x="580" y="305" width="290" height="82" rx="4" fill="#313e4d" stroke="#9eaab8"/>
+  <g fill="#f3efe8" font-family="sans-serif" font-size="18" text-anchor="middle">
+    <text x="312" y="150">request_call_end</text><text x="587" y="235">call_finishing</text>
+    <text x="725" y="338">Finish playing</text><text x="725" y="363">goodbye audio</text>
+    <text x="587" y="445">playback_finished</text><text x="587" y="530">completed</text>
+  </g>
+</svg>

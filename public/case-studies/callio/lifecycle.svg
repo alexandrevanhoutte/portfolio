@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="650" viewBox="0 0 600 650">
+  <rect width="600" height="650" fill="#283746"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#c8b49a"/></marker></defs>
+  <g fill="#1e2835" stroke="#9eaab8" stroke-width="2">
+    <rect x="35" y="60" width="220" height="85" rx="4"/>
+    <rect x="35" y="275" width="220" height="85" rx="4"/>
+    <rect x="35" y="490" width="220" height="85" rx="4"/>
+    <rect x="365" y="275" width="200" height="85" rx="4"/>
+  </g>
+  <g fill="#f3efe8" font-family="sans-serif" font-size="23" text-anchor="middle">
+    <text x="145" y="112">AI active</text><text x="145" y="313">Handoff</text><text x="145" y="340">required</text>
+    <text x="145" y="541">Human active</text><text x="465" y="326">Completed</text>
+  </g>
+  <g fill="none" stroke="#c8b49a" stroke-width="3" marker-end="url(#a)">
+    <path d="M110 145v122"/><path d="M180 275V153"/>
+    <path d="M145 360v122"/><path d="M255 102h210v165"/>
+    <path d="M255 532h210V368"/>
+  </g>
+  <g fill="#b8c2cc" font-family="sans-serif" font-size="18" text-anchor="middle">
+    <text x="70" y="190">Request</text><text x="70" y="213">handoff</text>
+    <text x="198" y="218" text-anchor="start">Decline /</text><text x="198" y="241" text-anchor="start">no answer</text>
+    <text x="205" y="426">Accept</text>
+    <text x="360" y="85">Natural / idle end</text><text x="360" y="558">End call</text>
+  </g>
+</svg>

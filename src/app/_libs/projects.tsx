@@ -1,3 +1,5 @@
+import { callioProject } from "@/app/_libs/callio";
+
 export interface Project {
   id: number;
   name: string;
@@ -5,7 +7,6 @@ export interface Project {
   status?: string;
   githubUrl?: string;
   websiteUrl?: string;
-  caseStudyHref?: string;
   description: string;
   pictureUrl?: string;
   picturePosition?: string;
@@ -13,6 +14,7 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+    callioProject,
     {
       id: 8,
       name: "SaveEat",
@@ -109,7 +111,7 @@ export const projects: Project[] = [
       name: "Cells Runner",
       websiteUrl: "https://v3.globalgamejam.org/2018/games/cells-runner",
       description:
-        "A 2–4 player game set inside the human bloodstream, created during Global Game Jam 2018 for the theme “Transmission.”",
+        "A 2-4 player game set inside the human bloodstream, created during Global Game Jam 2018 for the theme “Transmission.”",
       pictureUrl: "/project-picture/cells-runner.png",
       technologies: ["Unity", "C#"],
     },

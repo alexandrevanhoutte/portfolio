@@ -25,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body className={manrope.className}>
         <a href="#main-content" className={styles.skipLink}>Skip to main content</a>
         <DesktopNavigation />

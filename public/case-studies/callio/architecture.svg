@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="620" viewBox="0 0 600 620">
+  <rect width="600" height="620" fill="#283746"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#c8b49a"/></marker></defs>
+  <g fill="#1e2835" stroke="#9eaab8" stroke-width="2">
+    <rect x="185" y="35" width="230" height="76" rx="4"/>
+    <rect x="185" y="245" width="230" height="76" rx="4"/>
+    <rect x="20" y="505" width="250" height="76" rx="4"/>
+    <rect x="330" y="505" width="250" height="76" rx="4"/>
+  </g>
+  <g fill="#f3efe8" font-family="sans-serif" font-size="23" text-anchor="middle">
+    <text x="300" y="82">Browser client</text><text x="300" y="292">Go backend</text>
+    <text x="145" y="551">Gemini Live</text><text x="455" y="551">Gemini text model</text>
+  </g>
+  <g fill="none" stroke="#c8b49a" stroke-width="3" marker-start="url(#a)" marker-end="url(#a)">
+    <path d="M300 119v118"/><path d="M240 329 145 497"/><path d="M360 329 455 497"/>
+  </g>
+  <g fill="#b8c2cc" font-family="sans-serif" font-size="18" text-anchor="middle">
+    <text x="385" y="183">WebSocket</text>
+    <text x="116" y="398">Live audio</text><text x="116" y="423">and events</text>
+    <text x="485" y="389">Transcript +</text><text x="485" y="413">metadata /</text><text x="485" y="437">summary</text>
+  </g>
+</svg>
