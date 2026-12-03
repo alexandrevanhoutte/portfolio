@@ -26,13 +26,13 @@ const experiences: Experience[] = [
     period: "Oct 2024 - Oct 2026",
     location: "Seoul",
     summary:
-      "Developed backend services for carbon accounting and industrial performance products.",
+      "Developed backend services for carbon emissions and industrial performance products.",
     contributions: [
       {
         text: "Built Go backend services and REST/gRPC APIs, collaborating with product and frontend teams to deliver production features.",
       },
       {
-        text: "Designed calculation, aggregation, and time-series processing workflows for carbon accounting and industrial performance data.",
+        text: "Designed calculation and aggregation workflows for carbon emissions and industrial time-series data.",
       },
       {
         text: "Contributed to a ClickHouse-to-TimescaleDB migration that reduced database costs.",
@@ -43,13 +43,13 @@ const experiences: Experience[] = [
         outcome: "From 30s+ to ~5s",
       },
       {
-        text: "Developed ERP/MES integrations to support reliable data exchange between external systems and internal backend services.",
-      },
-      {
-        text: "Contributed to multi-tenant authentication and authorization, including OIDC and SAML integrations.",
+        text: "Developed integrations with ERP and MES systems to enable data exchange.",
       },
       {
         text: "Used Kubernetes, GitHub Actions, Argo CD, and Grafana to deploy, monitor, and troubleshoot backend services in production.",
+      },
+      {
+        text: "Contributed to multi-tenant authentication and authorization, including OIDC and SAML integrations.",
       },
       {
         text: "Contributed to an MCP feature for creating and exploring carbon models.",
@@ -77,20 +77,20 @@ const experiences: Experience[] = [
     summary: "Led the backend team for web and mobile applications.",
     contributions: [
       {
-        text: "Led backend architecture and API design for NestJS services supporting web and mobile applications.",
+        text: "Designed the backend architecture and developed APIs for web and mobile applications using NestJS.",
       },
       {
-        text: "Managed AWS production deployments and introduced regression tests and deployment checks.",
+        text: "Managed AWS deployments and introduced regression tests and release checks.",
         outcome: "-40% deployment-related incidents",
       },
       {
-        text: "Drove technical decisions and performed code reviews across the backend team.",
+        text: "Compared technical solutions and reviewed system designs and backend code.",
       },
       {
-        text: "Implemented Elasticsearch indexing and search features.",
+        text: "Developed user authentication and payment processing workflows.",
       },
       {
-        text: "Developed authentication and payment features, including secure handling of sensitive user data.",
+        text: "Implemented Elasticsearch to support data indexing and search functionality.",
       },
     ],
     technologies: [
