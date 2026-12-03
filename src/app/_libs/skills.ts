@@ -19,7 +19,7 @@ export const stackGroups: SkillGroup[] = [
     ],
   },
   {
-    title: "Data",
+    title: "Databases & Search",
     skills: [
       "PostgreSQL",
       "TimescaleDB",
@@ -42,7 +42,7 @@ export const stackGroups: SkillGroup[] = [
   },
   {
     title: "Event Streaming & Workflows",
-    skills: ["Kafka/Redpanda", "Temporal"],
+    skills: ["Kafka", "Redpanda", "Temporal"],
   },
   {
     title: "AI & Developer Tools",
@@ -55,7 +55,7 @@ export const engineeringFocus: SkillGroup = {
   skills: [
     "Distributed Systems",
     "Event-Driven Architecture",
-    "Calculation Workflows",
+    "Data Processing Workflows",
     "Time-Series Processing",
     "Performance Optimization",
   ],
