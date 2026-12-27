@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import DesktopNavigation from "@/app/_components/desktopNavigation/DesktopNavigation";
 import MobileNavigation from "@/app/_components/mobileNavigation/MobileNavigation";
 import FooterSection from "@/app/_components/footerSection/FooterSection";
@@ -39,6 +40,7 @@ export default function RootLayout({
             <FooterSection />
           </div>
         </div>
+        {process.env.VERCEL_ENV === "production" && <Analytics />}
       </body>
     </html>
   );
