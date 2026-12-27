@@ -35,6 +35,17 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
 
+### Web Analytics
+
+Enable **Web Analytics** in the Vercel project's **Analytics** tab, then deploy
+the project to production. Analytics is enabled only for Vercel production
+deployments, not preview deployments or local development.
+
+To verify the integration, visit the production deployment and navigate between
+pages. Check the browser's Network tab for requests to `/_vercel/insights/` and
+the Vercel Analytics dashboard for page views. Data may take some time to
+appear, and browser extensions can block analytics requests.
+
 ### Contact API operations
 
 In Vercel **Firewall → Configure**, create a rule matching both request path
